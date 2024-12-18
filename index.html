@@ -13,22 +13,42 @@
           <a class="navbar-brand" href="#">
             <img src="LOGGA.jpg" alt="Logo" width="140" height="50" class="d-inline-block align-text-top" style="border-radius: 20px;">
           </a>
+
+          <!--Knapp till kassa-->
+          <p class="d-inline-flex gap-1">
+            <button id="collapseBtn" class="btn" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+              🧺
+            </button>
+          </p>
         </div>
       </nav>
-    </header>
+      <div class="d-flex justify-content-end">
+        <div class="collapse " id="collapseExample">
+          <div class="card card-body ">
+            <div id="korg"></div>
+            <button class="btn btn-primary" id="kassaBtn">Till Kassan</button>
+          </div>
+        </div>
 
+      </div>
+    </header>
+    
     <section id="home">
-      <div id="page1">
+      
+      <div class="container-fluid">
         <div class="card-container">
           
         </div>
-
-
-        <div class="d-flex flex-row justify-content-end">
-          <p><a id="prevPage" class="link-dark link-opacity-50-hover p-2" href="#">Föregående sida</a></p>
-          <p><a id="nextPage" class="link-dark link-opacity-50-hover p-2" href="#">Nästa sida</a></p>
-        </div>
+        
       </div>
+      
+      
+      
+    </section>
+    
+    <section id="kassa" class="hide">
+      
+      <div id="buyPage"></div>
     </section>
 
     <div id="app"></div>
@@ -36,29 +56,6 @@
 
 
 
-    <div class="container" data-bs-theme="dark">
-      <div class="accordion accordion-flush" id="accordionFlushExample">
-        <div class="accordion-item">
-          <h2 class="accordion-header">
-            <button class="accordion-button collapsed" id="collapseBtn" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
-              🧺
-            </button>
-          </h2>
-          <div id="flush-collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
-            <div class="accordion-body p-0" id="korg">
-              
-            </div>
-            <div class="d-flex justify-content-center  p-2">
-              <button class="btn btn-primary" id="kassaBtn">Till Kassan</button>
-            </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div id="buyPage"></div>
-
-    </div>
 
 
       <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
