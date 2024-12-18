@@ -44,7 +44,7 @@ const renderProducts = async () => {
     const div = document.querySelector("#cards")!;
     div.innerHTML = products.map(product => {
 		return `
-      <div class="card" style="width: 18rem;">
+      <div class="card col-8 m-3" style="width: 18rem;">
         <img src="https://www.bortakvall.se/${product.images.thumbnail}" class="card-img-top" alt="Bild på ${product.name}">
         <div class="card-body">
           <h5 class="card-title">${product.name}</h5>
