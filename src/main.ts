@@ -1,7 +1,7 @@
 import "bootstrap/dist/css/bootstrap.css";
 import "./style.css";
 
-<<<<<<< HEAD
+
 const BASE_API = "https://www.bortakvall.se/api/v2"
 
 interface Product {
@@ -66,7 +66,8 @@ const renderProducts = async () => {
 };
 
 renderProducts();
-=======
+
+
 const korgEl = document.querySelector("#korg") as HTMLDivElement
 const collapseBtnEl = document.querySelector("#collapseBtn") as HTMLButtonElement
 const kassaBtn = document.querySelector("#kassaBtn") as HTMLButtonElement
@@ -108,4 +109,4 @@ kassaBtn.addEventListener("click", () => {
      </div>    
 	<hr>`
 })
->>>>>>> Developer
+
