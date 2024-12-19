@@ -23,27 +23,27 @@ interface Apidata {
 }
 
 const getProducts = async () => {
-	const res = await fetch(`${BASE_API}/products`);
-	if (!res.ok) {
-		throw new Error(`Could not fetch todos. Status code was: ${res.status} ${res.statusText}`);
-	}
-  
+  const res = await fetch(`${BASE_API}/products`);
+  if (!res.ok) {
+    throw new Error(`Could not fetch todos. Status code was: ${res.status} ${res.statusText}`);
+  }
+
   const data: Apidata = await res.json();
   console.log(data);
 
-	return data.data;
+  return data.data;
 }
 
 
 const renderProducts = async () => {
- 
+
   try {
     const products: Product[] = await getProducts();
     console.log(products);
 
     const div = document.querySelector("#cards")!;
     div.innerHTML = products.map(product => {
-		return `
+      return `
       <div class="card col-8 m-3" style="width: 18rem;">
         <img src="https://www.bortakvall.se/${product.images.thumbnail}" class="card-img-top" alt="Bild på ${product.name}">
         <div class="card-body">
@@ -59,7 +59,7 @@ const renderProducts = async () => {
       </div>
         `
     }).join("");
-  
+
   } catch (error) {
     console.error("Fel vid hämtning av produkter:", error);
   }
@@ -73,10 +73,11 @@ const collapseBtnEl = document.querySelector("#collapseBtn") as HTMLButtonElemen
 const kassaBtn = document.querySelector("#kassaBtn") as HTMLButtonElement
 const buyPage = document.querySelector("#buyPage") as HTMLDivElement
 const kundkorgEl = document.querySelector("#kundkorg") as HTMLDivElement
+const kassaEl = document.querySelector<HTMLDivElement>("#kassa")
 
 collapseBtnEl.addEventListener("click", () => {
-    kundkorgEl.classList.remove("hide")
-    korgEl.innerHTML = `
+  kundkorgEl.classList.remove("hide")
+  korgEl.innerHTML = `
     <div class="d-flex justify-content-between ">
     <img src="src/imges/img1.jpg" alt="en bild som är 300 gånger 300" class="w-25 m-2 ">
     <div class="d-flex flex-column justify-content-between">
@@ -95,7 +96,8 @@ collapseBtnEl.addEventListener("click", () => {
 
 kassaBtn.addEventListener("click", () => {
   kundkorgEl.classList.add("hide")
-    buyPage.innerHTML = `
+  kassaEl?.classList.remove("hide")
+  buyPage.innerHTML = `
     <div class=" d-flex justify-content-between">
     <div>
     <img src="src/imges/img1.jpg" alt="en bild som är 300 gånger 300" class="w-50 m-2 ">
@@ -107,8 +109,42 @@ kassaBtn.addEventListener("click", () => {
         <p class="p-2" >Pris: 20kr</p>
     </div>
     </div>    
-    <hr>
+    <div>
     <p>Totala Summan:<p>
+    </div>
+    <hr>
+
+    <div class="card card-body">
+    <div class="col-8">
+    <p>Namn</p>
+                      <input type="text" class="form-control" placeholder="Namn" aria-label="Username"
+                        aria-describedby="addon-wrapping3">
+                    </div>
+                    <div class="col-8">
+    <label for="inputAddress" class="form-label">Adress</label>
+    <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
+  </div>
+  <div class="col-8">
+    <label for="inputPostnr" class="form-label">Postnummer</label>
+    <input type="number" class="form-control" id="inputPostnr"  placeholder="Postnummer">
+  </div>
+  <div class="col-8">
+    <label for="inputOrt" class="form-label">Ort</label>
+    <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
+  </div>
+  <div class="col-8">
+    <label for="inputTel" class="form-label">Telefon</label>
+    <input type="tel" class="form-control" id="inputTel"  placeholder="Telefon">
+  </div>
+
+                    
+                    <div class="mb-3 col-8">
+                      <label for="exampleFormControlInput3" class="form-label mt-2">E-post</label>
+                      <input type="email" class="form-control" id="exampleFormControlInput3" placeholder="E-post">
+                    </div>
+                    <button type="submit" class="btn btn-primary ">Skicka</button>
+
+                  </div>
   `
 })
 
