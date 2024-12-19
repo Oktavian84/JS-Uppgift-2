@@ -8,7 +8,6 @@ const renderProducts = async () => {
  
   try {
     const products: Product[] = await getProducts();
-    console.log(products);
 
     const div = document.querySelector("#cards")!;
     div.innerHTML = products.map(product => {
@@ -16,15 +15,15 @@ const renderProducts = async () => {
       <div class="card col-8 m-3" style="width: 18rem;">
         <img src="https://www.bortakvall.se/${product.images.thumbnail}" class="card-img-top" alt="Bild på ${product.name}">
         <div class="card-body">
-          <h5 class="card-title">${product.name}</h5>
+          <h5 class="card-title text-center">${product.name}</h5>
         </div>
         <ul class="list-group list-group-flush">
-          <li class="list-group-item">Pris: ${product.price} kr</li>
-          <li class="list-group-item">Produkt: ${product.stock_status}</li>
+          <li class="list-group-item text-center">Pris: ${product.price} kr</li>
+          <li class="list-group-item text-center">Produkt: ${product.stock_status}</li>
         </ul>
         <div class="card-body">
-          <button class="btn btn-primary">Info</button>
-          <button class="btn btn-primary">Köp</button>
+          <button class="btn btn-primary me-5 border border-secondary rounded-pill">Info</button>
+          <button class="btn btn-danger">Köp</button>
         </div>
       </div>
         `
