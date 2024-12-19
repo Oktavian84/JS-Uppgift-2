@@ -88,7 +88,8 @@ collapseBtnEl.addEventListener("click", () => {
 	<p class="p-2">Pris: 20kr</p>
     </div>
     </div>    
-	<hr>
+    <hr>
+    <p>Totala Summan:<p>
 	`
 })
 
@@ -107,6 +108,7 @@ kassaBtn.addEventListener("click", () => {
     </div>
     </div>    
     <hr>
+    <p>Totala Summan:<p>
   `
 })
 
