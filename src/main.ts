@@ -16,12 +16,10 @@ const renderProducts = async () => {
         <img src="https://www.bortakvall.se/${product.images.thumbnail}" class="card-img-top" alt="Bild på ${product.name}">
         <div class="card-body">
           <h5 class="card-title">${product.name}</h5>
-        </div>
-        <ul class="list-group list-group-flush">
-          <li class="list-group-item">${product.price} kr</li>
-          <li class="list-group-item">${product.stock_status}</li>
-        </ul>
-        <div class="card-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">Pris: ${product.price} kr</li>
+            <li class="list-group-item">$Produkt: {product.stock_status}</li>
+          </ul>
           <button class="btn btn-primary">Add</button>
         </div>
       </div>
