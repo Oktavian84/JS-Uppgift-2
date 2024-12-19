@@ -1,7 +1,7 @@
 import "bootstrap/dist/css/bootstrap.css";
 import "./style.css";
-import { getProducts } from "./api.ts"
-import { Product } from "./products.type.ts"
+import { getProducts } from "./api.ts";
+import { Product } from "./products.type.ts";
 
 
 const renderProducts = async () => {
