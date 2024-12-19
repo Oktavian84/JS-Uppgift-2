@@ -24,7 +24,7 @@ const renderProducts = async () => {
         </ul>
         <div class="card-body">
           <button class="btn btn-primary">Info</button>
-          <button class="btn btn-primary">Köp</button>
+          <button class="btn btn-primary buy-btn" data-id="${product.id}">Köp</button>
         </div>
       </div>
         `
@@ -83,3 +83,10 @@ kassaBtn.addEventListener("click", () => {
 })
 
 
+const buyButtons = document.querySelectorAll(".buy-btn");
+buyButtons.forEach((button) => {
+  button.addEventListener("click", (e) => {
+    const productId = (e.target as HTMLButtonElement).getAttribute("data-id");
+    addToCart(productId);
+  });
+});
