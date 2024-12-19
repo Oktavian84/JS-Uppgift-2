@@ -1,5 +1,6 @@
 import "bootstrap/dist/css/bootstrap.css";
 import "./style.css";
+<<<<<<< HEAD
 
 
 const BASE_API = "https://www.bortakvall.se/api/v2"
@@ -33,6 +34,10 @@ const getProducts = async () => {
 
   return data.data;
 }
+=======
+import { getProducts } from "./api.ts"
+import { Product } from "./products.type.ts"
+>>>>>>> Developer
 
 
 const renderProducts = async () => {
@@ -50,11 +55,12 @@ const renderProducts = async () => {
           <h5 class="card-title">${product.name}</h5>
         </div>
         <ul class="list-group list-group-flush">
-          <li class="list-group-item">${product.price} kr</li>
-          <li class="list-group-item">${product.stock_status}</li>
+          <li class="list-group-item">Pris: ${product.price} kr</li>
+          <li class="list-group-item">Produkt: ${product.stock_status}</li>
         </ul>
         <div class="card-body">
-          <button class="btn btn-primary">Add</button>
+          <button class="btn btn-primary">Info</button>
+          <button class="btn btn-primary">Köp</button>
         </div>
       </div>
         `
