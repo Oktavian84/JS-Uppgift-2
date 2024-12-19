@@ -9,14 +9,14 @@ interface CartItem extends Product {
 }
 
 const renderProducts = async () => {
- 
+
   try {
     const products: Product[] = await getProducts();
     console.log(products);
 
     const div = document.querySelector("#cards")!;
     div.innerHTML = products.map(product => {
-		return `
+      return `
       <div class="card col-8 m-3" style="width: 18rem;">
         <img src="https://www.bortakvall.se/${product.images.thumbnail}" class="card-img-top" alt="Bild på ${product.name}">
         <div class="card-body">
@@ -52,26 +52,107 @@ renderProducts();
 const kassaBtn = document.querySelector("#kassaBtn") as HTMLButtonElement
 const buyPage = document.querySelector("#buyPage") as HTMLDivElement
 const kundkorgEl = document.querySelector("#kundkorg") as HTMLDivElement
+const kassaEl = document.querySelector<HTMLDivElement>("#kassa")
+
 
 kassaBtn.addEventListener("click", () => {
   kundkorgEl.classList.add("hide")
-    buyPage.innerHTML = `
-    <div class=" d-flex justify-content-between">
-    <div>
-    <img src="src/imges/img1.jpg" alt="en bild som är 300 gånger 300" class="w-50 m-2 ">
-			<p class="">Gott och Blandat</p>
-      </div>
-      <div class="m-3">
-      <p class="m-2 rounded-3 border border-black d-flex justify-content-center"> 1 </p>
-        <button class="btn btn-sm " aria-label="Delete ">🗑️</button>
-        <p class="p-2" >Pris: 20kr</p>
-    </div>
-    </div>    
-    <hr>
-    <p>Totala Summan:<p>
-  `
-})
+  kassaEl?.classList.remove("hide")
+  const div = document.querySelector("#cards")!;
+  div.classList.add("hide")
+  buyPage.innerHTML = `
+  <div class=" d-flex justify-content-between">
+  <div>
+  <img src="src/imges/img1.jpg" alt="en bild som är 300 gånger 300" class="w-50 m-2 ">
+  <p class="">Gott och Blandat</p>
+  </div>
+  <div class="m-3">
+  <p class="m-2 rounded-3 border border-black d-flex justify-content-center"> 1 </p>
+  <button class="btn btn-sm " aria-label="Delete ">🗑️</button>
+  <p class="p-2" >Pris: 20kr</p>
+  </div>
+  </div>    
+  <div>
+  <p>Totala Summan:<p>
+  </div>
+  <hr>
+  <form>
+                    <div class="card card-body">
+                    <div class="col-8">
+                      <label for="inputNamn" class="form-label">Namn</label>
+                    <input type="text" class="form-control" id="inputNamn" placeholder="Namn">
+                    </div>
+                    <div id="fel"></div>
+                    <div class="col-8">
+                    <label for="inputAdress" class="form-label">Adress</label>
+                    <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
+                    </div>
+                    <div class="col-8">
+                    <label for="inputPostnr" class="form-label">Postnummer</label>
+                    <input type="number" class="form-control" id="inputPostnr"  placeholder="Postnummer">
+                    </div>
+                    <div class="col-8">
+                    <label for="inputOrt" class="form-label">Ort</label>
+                    <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
+                    </div>
+                    <div class="col-8">
+                    <label for="inputTel" class="form-label">Telefon</label>
+                    <input type="tel" class="form-control" id="inputTel"  placeholder="Telefon">
+                    </div>
 
+                    
+                    <div class="mb-3 col-8">
+                    <label for="inputEpost" class="form-label mt-2">E-post</label>
+                    <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
+                    </div>
+                    
+                    
+                    <button type"submit" class="btn btn-primary" id="skickaOrder" >Skicka din order</button>
+                    </div>
+                    </form
+                    
+                    `
+  })
+  
+  const skickaOrderBtn = document.querySelector<HTMLButtonElement>("#skickaOrder")
+  const inputNamnEl = document.querySelector<HTMLInputElement>("#inputNamn")
+  const inputAdressEl = document.querySelector<HTMLInputElement>("#inputAdress")
+  const inputPostnrEl = document.querySelector<HTMLInputElement>("#inputPostnr")
+  const inputOrtEl = document.querySelector<HTMLInputElement>("#inputOrt")
+  const inputTelEl = document.querySelector<HTMLInputElement>("#inputTel")
+  const inputEpostEl = document.querySelector<HTMLInputElement>("#inputEpost")
+  const felMsg = document.querySelector<HTMLDivElement>("#fel")
+                  
+   
+
+  /*   const checkForm = () =>{
+                 
+    } */
+    
+    skickaOrderBtn?.addEventListener('submit', (event:Event) =>{
+      
+      
+      event.preventDefault();
+      
+      
+      const name = inputNamnEl?.value
+      inputAdressEl?.value
+      inputPostnrEl?.value
+      inputOrtEl?.value
+      inputOrtEl?.value
+      inputTelEl?.value
+      inputEpostEl?.value
+
+
+      if(!name){
+        felMsg!.innerText = `Du behöver skriva in något`
+        felMsg?.classList.add("alert-danger")
+    
+        
+        }
+          
+              
+    })
 
 
 const getCart = (): CartItem[] => {
