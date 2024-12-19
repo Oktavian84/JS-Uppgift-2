@@ -87,6 +87,10 @@ const getCart = (): {id: number; quantity: number} [] => {
   return cart ? JSON.parse(cart) : [];
 };
 
+const updateCart = (cart: {id: number; quantity: number} []): void => {
+  localStorage.setItem("cart", JSON.stringify(cart));
+};
+
 const buyButtons = document.querySelectorAll(".buy-btn");
 buyButtons.forEach((button) => {
   button.addEventListener("click", (e) => {
