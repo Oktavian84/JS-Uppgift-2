@@ -49,6 +49,30 @@ const renderProducts = async () => {
 
 renderProducts();
 
+const kassaBtn = document.querySelector("#kassaBtn") as HTMLButtonElement
+const buyPage = document.querySelector("#buyPage") as HTMLDivElement
+const kundkorgEl = document.querySelector("#kundkorg") as HTMLDivElement
+
+kassaBtn.addEventListener("click", () => {
+  kundkorgEl.classList.add("hide")
+    buyPage.innerHTML = `
+    <div class=" d-flex justify-content-between">
+    <div>
+    <img src="src/imges/img1.jpg" alt="en bild som är 300 gånger 300" class="w-50 m-2 ">
+			<p class="">Gott och Blandat</p>
+      </div>
+      <div class="m-3">
+      <p class="m-2 rounded-3 border border-black d-flex justify-content-center"> 1 </p>
+        <button class="btn btn-sm " aria-label="Delete ">🗑️</button>
+        <p class="p-2" >Pris: 20kr</p>
+    </div>
+    </div>    
+    <hr>
+    <p>Totala Summan:<p>
+  `
+})
+
+
 
 const getCart = (): CartItem[] => {
   const cart = localStorage.getItem("cart");
