@@ -77,40 +77,37 @@ const kundkorgEl = document.querySelector("#kundkorg") as HTMLDivElement
 collapseBtnEl.addEventListener("click", () => {
     kundkorgEl.classList.remove("hide")
     korgEl.innerHTML = `
-    <div class="d-flex flex-column">
-    <div class="list-group-item d-flex justify-content-between ">
+    <div class="d-flex justify-content-between ">
     <img src="src/imges/img1.jpg" alt="en bild som är 300 gånger 300" class="w-25 m-2 ">
     <div class="d-flex flex-column justify-content-between">
 	<p class="">Gott och Blandat</p>
-    <p class="m-2 rounded-3 border border-white">1</p>
+    <p class="m-2 rounded-3 border border-black d-flex justify-content-center">1</p>
     </div>
     <div class="d-flex flex-column justify-content-between">
-    <button class="btn btn-sm float-end" aria-label="Delete d-flex align-items-start">🗑️</button>
+    <button class="btn btn-sm float-end" aria-label="Delete">🗑️</button>
 	<p class="p-2">Pris: 20kr</p>
     </div>
     </div>    
 	<hr>
-         
 	`
 })
 
 kassaBtn.addEventListener("click", () => {
   kundkorgEl.classList.add("hide")
-    buyPage.innerHTML = `<div class="d-flex flex-column mt-3">
-    <div class="list-group-item d-flex justify-content-center w-50 ">
-    <img src="src/imges/img1.jpg" alt="en bild som är 300 gånger 300" class="w-25 m-2 ">
-    <div class="d-flex flex-column justify-content-between">
-				<p class="">Gott och Blandat</p>
-                <p class="m-2 rounded-3 border border-black">
-                    1
-                </p>
-          </div>
-                        <div class="d-flex flex-column justify-content-between">
-    <button class="btn btn-sm float-end" aria-label="Delete d-flex align-items-start">🗑️</button>
-	    <p class="p-2">Pris: 20kr</p>
-        </div>
-     </div>    
-	<hr>`
+    buyPage.innerHTML = `
+    <div class=" d-flex justify-content-between">
+    <div>
+    <img src="src/imges/img1.jpg" alt="en bild som är 300 gånger 300" class="w-50 m-2 ">
+			<p class="">Gott och Blandat</p>
+      </div>
+      <div class="m-3">
+      <p class="m-2 rounded-3 border border-black d-flex justify-content-center"> 1 </p>
+        <button class="btn btn-sm " aria-label="Delete ">🗑️</button>
+        <p class="p-2" >Pris: 20kr</p>
+    </div>
+    </div>    
+    <hr>
+  `
 })
 
 
