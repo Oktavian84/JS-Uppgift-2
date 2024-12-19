@@ -82,6 +82,10 @@ kassaBtn.addEventListener("click", () => {
   `
 })
 
+const getCart = (): {id: number; quantity: number} [] => {
+  const cart = localStorage.getItem("cart");
+  return cart ? JSON.parse(cart) : [];
+};
 
 const buyButtons = document.querySelectorAll(".buy-btn");
 buyButtons.forEach((button) => {
@@ -90,3 +94,4 @@ buyButtons.forEach((button) => {
     addToCart(productId);
   });
 });
+
