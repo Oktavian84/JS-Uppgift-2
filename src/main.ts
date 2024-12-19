@@ -77,8 +77,17 @@ const addToCart = (productId: number): void => {
       
       updateCart(cart);
       renderCart();
+
+      const collapseBtn = document.querySelector("#collapseBtn") as HTMLButtonElement;
+      const collapseExample = document.querySelector("#collapseExample") as HTMLElement;
+      
+      if (collapseBtn && collapseExample) {
+        collapseExample.classList.add("show");
+        collapseBtn.setAttribute("aria-expanded", "true");
+        collapseBtn.classList.remove("collapsed");
+      }
+
     }
-    
   });
 };
 
