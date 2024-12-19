@@ -1,45 +1,13 @@
 import "bootstrap/dist/css/bootstrap.css";
 import "./style.css";
-
-
-const BASE_API = "https://www.bortakvall.se/api/v2"
-
-interface Product {
-  id?: number;
-  name: string;
-  price: number;
-  images: {
-    thumbnail?: string;
-    large?: string;
-  };
-  stock_status: string;
-  stock_quantity?: number;
-}
-
-
-interface Apidata {
-  status: string;
-  data: Product[];
-}
-
-const getProducts = async () => {
-	const res = await fetch(`${BASE_API}/products`);
-	if (!res.ok) {
-		throw new Error(`Could not fetch todos. Status code was: ${res.status} ${res.statusText}`);
-	}
-  
-  const data: Apidata = await res.json();
-  console.log(data);
-
-	return data.data;
-}
+import { getProducts } from "./api.ts"
+import { Product } from "./products.type.ts"
 
 
 const renderProducts = async () => {
  
   try {
     const products: Product[] = await getProducts();
-    console.log(products);
 
     const div = document.querySelector("#cards")!;
     div.innerHTML = products.map(product => {
