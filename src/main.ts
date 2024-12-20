@@ -3,16 +3,11 @@ import "./style.css";
 import { getProducts, getProductsId } from "./api.ts"
 import { Product } from "./products.type.ts"
 
-
-interface CartItem extends Product {
-  quantity: number;
-}
-
 const renderProducts = async () => {
 
   try {
     const products: Product[] = await getProducts();
-    const cards = document.querySelector("#cards")!;
+    const cards = document.querySelector<HTMLDivElement>("#cards")!;
     cards.innerHTML = products.map(product => {
       return `
       <div class="card col-8 m-3" style="width: 18rem;">
@@ -36,10 +31,15 @@ const renderProducts = async () => {
     infoButtons.forEach((button) => {
     button.addEventListener("click", async (e) => {
     const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id"));
-    const products: Product[] = await getProductsId(productId)
+    const products: Product = await getProductsId(productId);
     const productsInfo = document.querySelector<HTMLDivElement>(".offcanvas-body")!;
     productsInfo.innerHTML = "";
-    console.log (products);
+    productsInfo.innerHTML = `
+    <h5 class="card-title text-center">${products.name}</h5>
+    <img src="https://www.bortakvall.se/${products.images.thumbnail}" class="card-img-top" alt="Bild på ${products.name}">
+    <p class="card-title text-center">${products.description}</p>
+    
+    `;
   });
 });
 
@@ -164,12 +164,12 @@ kassaBtn.addEventListener("click", () => {
     })
 
 
-const getCart = (): CartItem[] => {
+const getCart = (): Product[] => {
   const cart = localStorage.getItem("cart");
   return cart ? JSON.parse(cart) : [];
 };
 
-const updateCart = (cart: CartItem[]): void => {
+const updateCart = (cart: Product[]): void => {
   localStorage.setItem("cart", JSON.stringify(cart));
 };
 
@@ -206,7 +206,7 @@ const addToCart = (productId: number): void => {
 };
 
 const renderCart = () => {
-  const cart: CartItem[] = getCart();
+  const cart: Product[] = getCart();
   const korg = document.querySelector("#korg") as HTMLDivElement;
 
   korg.innerHTML = "";
