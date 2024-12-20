@@ -87,7 +87,7 @@ kassaBtn.addEventListener("click", () => {
   </div>
   <hr>
   
-  <div class="card card-body">
+  <div class="card card-body text-center">
   
   <form id="skickaOrder">
   
