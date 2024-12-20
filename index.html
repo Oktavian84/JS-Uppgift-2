@@ -1,40 +1,84 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bortakväll</title>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar bg-body-tertiary">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">
+            <img
+              src="LOGGA.jpg"
+              alt="Logo"
+              width="140"
+              height="50"
+              class="d-inline-block align-text-top"
+              style="border-radius: 20px"
+            />
+          </a>
 
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bortakväll</title>
-</head>
-
-<body>
-  <header>
-    <nav class="navbar bg-body-tertiary">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="#">
-          <img src="LOGGA.jpg" alt="Logo" width="140" height="50" class="d-inline-block align-text-top"
-            style="border-radius: 20px;">
-        </a>
-
-        <!--Knapp till kassa-->
-        <p class="d-inline-flex gap-1">
-
-          <button id="collapseBtn" class="btn btn-xl" type="button" data-bs-toggle="collapse"
-            data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
-
-            🧺
-          </button>
-        </p>
-      </div>
-    </nav>
-    <div class="d-flex justify-content-end z-3 position-absolute end-0">
-      <div class="collapse " id="collapseExample">
-        <div class="card card-body " id="kundkorg">
-          <div id="korg"></div>
-          <button class="btn btn-primary" id="kassaBtn">Till Kassan</button>
+          <!--Knapp till kassa-->
+          <p class="d-inline-flex gap-1">
+            <button
+              id="collapseBtn"
+              class="btn btn-xl"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#collapseExample"
+              aria-expanded="false"
+              aria-controls="collapseExample"
+            >
+              🧺
+            </button>
+          </p>
+        </div>
+      </nav>
+      <div class="d-flex justify-content-end z-3 position-absolute end-0">
+        <div class="collapse" id="collapseExample">
+          <div class="card card-body" id="kundkorg">
+            <div id="korg"></div>
+            <button class="btn btn-primary" id="kassaBtn">Till Kassan</button>
+          </div>
         </div>
       </div>
+    </header>
+
+    <section id="home">
+      <div
+        class="offcanvas offcanvas-start"
+        data-bs-scroll="true"
+        tabindex="-1"
+        id="offcanvasWithBothOptions"
+        aria-labelledby="offcanvasWithBothOptionsLabel"
+      >
+        <div class="offcanvas-header">
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="offcanvas-body">
+        </div>
+      </div>
+      <div class="container-fluid">
+        <div class="card-container">
+          <div
+            id="cards"
+            class="row my-2 align-items-center justify-content-center g-3"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kassa" class="col-lg-8 hide">
+      <div id="buyPage" class="ms-5 mt-3 card card-body"></div>
+    </section>
 
     </div>
   </header>
@@ -62,10 +106,6 @@
 
 
   
-
-
-
-
 
 
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
