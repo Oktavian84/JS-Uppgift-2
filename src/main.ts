@@ -64,15 +64,16 @@ collapseBtnEl.addEventListener("click", () => {
 	`
 })
 
+
 kassaBtn.addEventListener("click", () => {
   kundkorgEl.classList.add("hide")
   kassaEl?.classList.remove("hide")
   const div = document.querySelector("#cards")!;
   div.classList.add("hide")
   buyPage.innerHTML = `
-  <div class=" d-flex justify-content-between">
+  <div class="d-flex justify-content-between">
   <div>
-  <img src="src/imges/img1.jpg" alt="en bild som är 300 gånger 300" class="w-50 m-2 ">
+  <img src="src/imges/img1.jpg" alt="en bild som är 300 gånger 300" class="h-25 m-2 ">
   <p class="">Gott och Blandat</p>
   </div>
   <div class="m-3">
@@ -85,83 +86,98 @@ kassaBtn.addEventListener("click", () => {
   <p>Totala Summan:<p>
   </div>
   <hr>
-  <form>
-                    <div class="card card-body">
-                    <div class="col-8">
-                      <label for="inputNamn" class="form-label">Namn</label>
-                    <input type="text" class="form-control" id="inputNamn" placeholder="Namn">
-                    </div>
-                    <div id="fel"></div>
-                    <div class="col-8">
-                    <label for="inputAdress" class="form-label">Adress</label>
-                    <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
-                    </div>
-                    <div class="col-8">
-                    <label for="inputPostnr" class="form-label">Postnummer</label>
-                    <input type="number" class="form-control" id="inputPostnr"  placeholder="Postnummer">
-                    </div>
-                    <div class="col-8">
-                    <label for="inputOrt" class="form-label">Ort</label>
-                    <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
-                    </div>
-                    <div class="col-8">
-                    <label for="inputTel" class="form-label">Telefon</label>
-                    <input type="tel" class="form-control" id="inputTel"  placeholder="Telefon">
-                    </div>
-
-                    
-                    <div class="mb-3 col-8">
-                    <label for="inputEpost" class="form-label mt-2">E-post</label>
-                    <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
-                    </div>
-                    
-                    
-                    <button type"submit" class="btn btn-primary" id="skickaOrder" >Skicka din order</button>
-                    </div>
-                    </form
-                    
-                    `
-  })
   
-  const skickaOrderBtn = document.querySelector<HTMLButtonElement>("#skickaOrder")
+  <div class="card card-body">
+  
+  <form id="skickaOrder">
+  
+  <label for="inputNamn" class="form-label">Namn</label>
+  <input type="text" class="form-control" id="inputNamn" placeholder="Namn">
+  
+  
+  
+  <label for="inputAdress" class="form-label">Adress</label>
+  <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
+  
+  
+  <label for="inputPostnr" class="form-label">Postnummer</label>
+  <input type="number" class="form-control" id="inputPostnr" placeholder="Postnummer">
+  
+  <label for="inputOrt" class="form-label">Ort</label>
+  <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
+  
+  <label for="inputTel" class="form-label">Telefon</label>
+  <input type="tel" class="form-control" id="inputTel" placeholder="Telefon">
+
+
+  
+  
+  <label for="inputEpost" class="form-label mt-2">E-post</label>
+  <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
+  
+  
+  
+  <button type="submit" class="btn btn-primary m-2">Skicka din order</button>
+  </form>
+
+  <div id="errorMeddelande"></div>
+  </div>
+  
+  `
+  const skickaOrder = document.querySelector<HTMLFormElement>("#skickaOrder")
   const inputNamnEl = document.querySelector<HTMLInputElement>("#inputNamn")
   const inputAdressEl = document.querySelector<HTMLInputElement>("#inputAdress")
   const inputPostnrEl = document.querySelector<HTMLInputElement>("#inputPostnr")
   const inputOrtEl = document.querySelector<HTMLInputElement>("#inputOrt")
-  const inputTelEl = document.querySelector<HTMLInputElement>("#inputTel")
-  const inputEpostEl = document.querySelector<HTMLInputElement>("#inputEpost")
-  const felMsg = document.querySelector<HTMLDivElement>("#fel")
-                  
+  const inputEpostEl = document.querySelector<HTMLInputElement>("#inputEpost") 
+  const errorMeddelandeEl = document.querySelector<HTMLDivElement>("#errorMeddelande")
+    
+     
+  
    
-
-  /*   const checkForm = () =>{
-                 
-    } */
-    
-    skickaOrderBtn?.addEventListener('submit', (event:Event) =>{
       
-      
-      event.preventDefault();
-      
-      
-      const name = inputNamnEl?.value
-      inputAdressEl?.value
-      inputPostnrEl?.value
-      inputOrtEl?.value
-      inputOrtEl?.value
-      inputTelEl?.value
-      inputEpostEl?.value
-
-
-      if(!name){
-        felMsg!.innerText = `Du behöver skriva in något`
-        felMsg?.classList.add("alert-danger")
-    
+      skickaOrder?.addEventListener('submit', (e: Event) =>{
         
+        
+        e.preventDefault();
+        
+        
+        const name = inputNamnEl?.value.trim()
+        const adress = inputAdressEl?.value.trim()
+        const postnr = inputPostnrEl?.value.trim()
+        const ort = inputOrtEl?.value.trim()
+        const epost = inputEpostEl?.value.trim()
+        
+        let felMsg:string [] = []
+  
+        if(!name){
+          felMsg.push("Du behöver skriva in ditt namn")
         }
+        if(!adress){
+          felMsg.push("Du behöver skriva in din adress")
+        }
+        if(!postnr){
+          felMsg.push("Du behöver skriva in ditt postnummer")
+        }
+        if(!ort){
+          felMsg.push("Du måste fylla i din ort")
+        }
+        if(!epost){
+          felMsg.push("Du måste skriva in din email")
+        }else{
+          alert("klart")
+        }
+         
+
+        errorMeddelandeEl!.innerHTML = "<ul>" + felMsg.map(msg => `<li>${msg}</li>`).join("") + "</ul>"
+       
           
-              
-    })
+  
+                
+      })
+})
+
+
 
 
 
