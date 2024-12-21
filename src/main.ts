@@ -4,47 +4,54 @@ import { getProducts, getProductsId } from "./api.ts"
 import { Product } from "./products.type.ts"
 
 const renderProducts = async () => {
-
+  
   try {
     const products: Product[] = await getProducts();
+    const itemCounter = document.querySelector<HTMLDivElement>(".counter-container")!;
+    itemCounter.innerHTML = `<h1 class="text-center p-2 m-1">There are ${products.length} diffrent candys to chose from!!</h1>`;
     const cards = document.querySelector<HTMLDivElement>("#cards")!;
     cards.innerHTML = products.map(product => {
       return `
-      <div class="card col-8 m-3" style="width: 18rem;">
-        <img src="https://www.bortakvall.se/${product.images.thumbnail}" class="card-img-top" alt="Bild på ${product.name}">
+      <div class="card col-8 m-3 mt-5 p-3 border border-primary border-opacity-50 border-4 rounded-4" style="width: 18rem;">
+        <img src="https://www.bortakvall.se/${product.images.thumbnail}" class="card-img-top border border-danger border-opacity-50 border-4 rounded-4" alt="Bild på ${product.name}">
         <div class="card-body">
           <h5 class="card-title text-center">${product.name}</h5>
         </div>
-        <ul class="list-group list-group-flush">
-          <li class="list-group-item text-center">Pris: ${product.price} kr</li>
-          <li class="list-group-item text-center">Produkt: ${product.stock_status}</li>
-        </ul>
-        <div class="card-body">
+        <div class="text-center">
+          <p>Price: ${product.price} kr</p>
+          <p>Status: ${product.stock_status}</p>
+        </div>
+        <div class="card-body d-flex flex-row justify-content-evenly">
           <button class="btn btn-primary info-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions" data-id="${product.id}">Info</button>
           <button class="btn btn-danger buy-btn" data-id="${product.id}">Köp</button>
         </div>
-      </div>
-        `
+      </div>`
     }).join("");
 
     const infoButtons = document.querySelectorAll(".info-btn");
     infoButtons.forEach((button) => {
-    button.addEventListener("click", async (e) => {
-    const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id"));
-    const products: Product = await getProductsId(productId);
-    const productsInfo = document.querySelector<HTMLDivElement>(".offcanvas-body")!;
-    productsInfo.innerHTML = "";
-    productsInfo.innerHTML = `
-    <h5 class="card-title text-center">${products.name}</h5>
-    <img src="https://www.bortakvall.se/${products.images.thumbnail}" class="card-img-top" alt="Bild på ${products.name}">
-    <p class="card-title text-center">${products.description}</p>
-    
-    `;
-  });
-});
+      button.addEventListener("click", async (e) => {
+        const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id"));
+        const products: Product = await getProductsId(productId);
+        const productsInfo = document.querySelector<HTMLDivElement>(".offcanvas-body")!;
+        productsInfo.innerHTML = "";
+        productsInfo.innerHTML = `
+          <div class="d-flex flex-column justify-content-center align-items-center text">
+            <h1 class="card-title text-center">${products.name}</h1>
+            <img src="https://www.bortakvall.se/${products.images.thumbnail}" class="card-img-top border border-black border-opacity-75 border-4 rounded-4 w-75 m-3" alt="Bild på ${products.name}">
+            <div class="d-flex flex-row justify-content-evenly gap-5 text-center m-2 fs-3">
+              <p class="card-title">Price: ${products.price}kr</p>
+              <p class="card-title">Status: ${products.stock_status}</p>
+            </div>
+            <div class="text-center fs-4 p-3">
+              <p class="card-title">${products.description}</p>
+            </div>
+          </div>`
+      });
+    });
 
     const buyButtons = document.querySelectorAll(".buy-btn");
-      buyButtons.forEach((button) => {
+    buyButtons.forEach((button) => {
       button.addEventListener("click", (e) => {
       const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id"));
       addToCart(Number(productId));
@@ -58,10 +65,10 @@ const renderProducts = async () => {
 
 renderProducts();
 
-const kassaBtn = document.querySelector("#kassaBtn") as HTMLButtonElement
-const buyPage = document.querySelector("#buyPage") as HTMLDivElement
-const kundkorgEl = document.querySelector("#kundkorg") as HTMLDivElement
-const kassaEl = document.querySelector<HTMLDivElement>("#kassa")
+const kassaBtn = document.querySelector("#kassaBtn") as HTMLButtonElement;
+const buyPage = document.querySelector("#buyPage") as HTMLDivElement;
+const kundkorgEl = document.querySelector("#kundkorg") as HTMLDivElement;
+const kassaEl = document.querySelector("#kassa") as HTMLDivElement;
 
 
 
@@ -72,55 +79,45 @@ kassaBtn.addEventListener("click", () => {
   div.classList.add("hide")
   buyPage.innerHTML = `
   <div class="d-flex justify-content-between">
-  <div>
-  <img src="src/imges/img1.jpg" alt="en bild som är 300 gånger 300" class="h-25 m-2 ">
-  <p class="">Gott och Blandat</p>
-  </div>
-  <div class="m-3">
-  <p class="m-2 rounded-3 border border-black d-flex justify-content-center"> 1 </p>
-  <button class="btn btn-sm " aria-label="Delete ">🗑️</button>
-  <p class="p-2" >Pris: 20kr</p>
-  </div>
+    <div>
+      <img src="src/imges/img1.jpg" alt="en bild som är 300 gånger 300" class="h-25 m-2 ">
+      <p class="">Gott och Blandat</p>
+    </div>
+    <div class="m-3">
+      <p class="m-2 rounded-3 border border-black d-flex justify-content-center"> 1 </p>
+      <button class="btn btn-sm " aria-label="Delete ">🗑️</button>
+      <p class="p-2" >Pris: 20kr</p>
+    </div>
   </div>    
   <div>
-  <p>Totala Summan:<p>
+    <p>Totala Summan:<p>
   </div>
   <hr>
   
   <div class="card card-body">
+    <form id="skickaOrder">
+      <label for="inputNamn" class="form-label">Namn</label>
+      <input type="text" class="form-control" id="inputNamn" placeholder="Namn">
   
-  <form id="skickaOrder">
+      <label for="inputAdress" class="form-label">Adress</label>
+      <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
   
-  <label for="inputNamn" class="form-label">Namn</label>
-  <input type="text" class="form-control" id="inputNamn" placeholder="Namn">
+      <label for="inputPostnr" class="form-label">Postnummer</label>
+      <input type="number" class="form-control" id="inputPostnr" placeholder="Postnummer">
   
+      <label for="inputOrt" class="form-label">Ort</label>
+      <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
   
-  
-  <label for="inputAdress" class="form-label">Adress</label>
-  <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
-  
-  
-  <label for="inputPostnr" class="form-label">Postnummer</label>
-  <input type="number" class="form-control" id="inputPostnr" placeholder="Postnummer">
-  
-  <label for="inputOrt" class="form-label">Ort</label>
-  <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
-  
-  <label for="inputTel" class="form-label">Telefon</label>
-  <input type="tel" class="form-control" id="inputTel" placeholder="Telefon">
+      <label for="inputTel" class="form-label">Telefon</label>
+      <input type="tel" class="form-control" id="inputTel" placeholder="Telefon">
 
+      <label for="inputEpost" class="form-label mt-2">E-post</label>
+      <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
+  
+     <button type="submit" class="btn btn-primary m-2">Skicka din order</button>
+    </form>
 
-  
-  
-  <label for="inputEpost" class="form-label mt-2">E-post</label>
-  <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
-  
-  
-  
-  <button type="submit" class="btn btn-primary m-2">Skicka din order</button>
-  </form>
-
-  <div id="errorMeddelande"></div>
+    <div id="errorMeddelande"></div>
   </div>
   
   `
@@ -177,9 +174,6 @@ kassaBtn.addEventListener("click", () => {
       })
 })
 
-
-
-
 const getCart = (): Product[] => {
   const cart = localStorage.getItem("cart");
   return cart ? JSON.parse(cart) : [];
@@ -234,22 +228,20 @@ const renderCart = () => {
       if (product) {
         korg.innerHTML += `
           <div class="d-flex justify-content-between">
-          <img src="https://www.bortakvall.se/${item.images.thumbnail}" alt="Product image" class="w-25 m-2">
-          <div class="d-flex flex-column justify-content-between">
-          <p>${item.name}</p>
-          <p class="m-2 rounded-3 border border-black d-flex justify-content-center">${item.quantity}</p>
-          </div>
-          <div class="d-flex flex-column justify-content-between">
-          <button class="btn btn-sm float-end" aria-label="Delete">🗑️</button>
-          <p class="p-2">Pris: ${item.price * item.quantity} kr</p>
-          </div>
+            <img src="https://www.bortakvall.se/${item.images.thumbnail}" alt="Product image" class="w-25 m-2">
+            <div class="d-flex flex-column justify-content-between">
+              <p>${item.name}</p>
+              <p class="m-2 rounded-3 border border-black d-flex justify-content-center">${item.quantity}</p>
+            </div>
+            <div class="d-flex flex-column justify-content-between">
+              <button class="btn btn-sm float-end" aria-label="Delete">🗑️</button>
+              <p class="p-2">Pris: ${item.price * item.quantity} kr</p>
+            </div>
           </div>
           <hr>
           `;
         }
-        
       });
     });
-    
 };
 renderCart();
