@@ -89,7 +89,7 @@ kassaBtn.addEventListener("click", () => {
   
   <div class="card card-body text-center">
 
-  <h2>Personuppgifter</h2>
+  <h2>Kontaktuppgifter</h2>
   <hr>
   
   <form id="skickaOrder">
@@ -178,15 +178,7 @@ kassaBtn.addEventListener("click", () => {
         }else{
           alert("klart")
         }
-       
-        console.log(name)
-        console.log(adress)
-        console.log(postnr)
-        console.log(ort)
-        console.log(epost)
           
-  
-                
       })
 })
 
