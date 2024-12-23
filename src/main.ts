@@ -88,22 +88,25 @@ kassaBtn.addEventListener("click", () => {
   <hr>
   
   <div class="card card-body text-center">
+
+  <h2>Personuppgifter</h2>
+  <hr>
   
   <form id="skickaOrder">
   
-  <label for="inputNamn" class="form-label">Namn</label>
+  <label for="inputNamn" class="form-label">*Namn</label>
   <input type="text" class="form-control" id="inputNamn" placeholder="Namn">
   
   
   
-  <label for="inputAdress" class="form-label">Adress</label>
+  <label for="inputAdress" class="form-label">*Adress</label>
   <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
   
   
-  <label for="inputPostnr" class="form-label">Postnummer</label>
+  <label for="inputPostnr" class="form-label">*Postnummer</label>
   <input type="number" class="form-control" id="inputPostnr" placeholder="Postnummer">
   
-  <label for="inputOrt" class="form-label">Ort</label>
+  <label for="inputOrt" class="form-label">*Ort</label>
   <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
   
   <label for="inputTel" class="form-label">Telefon</label>
@@ -112,7 +115,7 @@ kassaBtn.addEventListener("click", () => {
 
   
   
-  <label for="inputEpost" class="form-label mt-2">E-post</label>
+  <label for="inputEpost" class="form-label mt-2">*E-post</label>
   <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
   
   
@@ -157,10 +160,10 @@ kassaBtn.addEventListener("click", () => {
           felMsg.push("Du behöver skriva in din adress")
         }
         if(!postnr){
-          felMsg.push("Du behöver skriva in ditt postnummer")
+          felMsg.push("Du behöver skriva in ditt postnummer ")
         }
-        if(postnr!.length <= 6){
-          felMsg.push("Du måste skriva in 6 nummer")
+        if(postnr!.length < 6){
+          felMsg.push("Kontrollera ditt postnummer")
         }
         if(!ort){
           felMsg.push("Du måste fylla i din ort")
