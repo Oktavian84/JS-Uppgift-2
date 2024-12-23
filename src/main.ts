@@ -94,75 +94,39 @@ kassaBtn.addEventListener("click", () => {
   </div>
   <hr>
   
-<<<<<<< HEAD
-  <div class="card card-body text-center">
+<div class="card card-body">
 
-  <h2>Kontaktuppgifter</h2>
+  <h2 class=" text-center">Kontaktuppgifter</h2>
 
   <p class="fs-6 fw-lighter">Du måste fylla i alla fält som är * makerade.</p> 
   <hr>
-=======
-  <div class="card card-body">
-    <form id="skickaOrder">
-      <label for="inputNamn" class="form-label">Namn</label>
-      <input type="text" class="form-control" id="inputNamn" placeholder="Namn">
->>>>>>> Developer
-  
-      <label for="inputAdress" class="form-label">Adress</label>
-      <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
-  
-<<<<<<< HEAD
-  <label for="inputNamn" class="form-label">*Namn</label>
-  <input type="text" class="form-control" id="inputNamn" placeholder="Namn">
-=======
-      <label for="inputPostnr" class="form-label">Postnummer</label>
-      <input type="number" class="form-control" id="inputPostnr" placeholder="Postnummer">
->>>>>>> Developer
-  
-      <label for="inputOrt" class="form-label">Ort</label>
-      <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
-  
-<<<<<<< HEAD
-  
-  <label for="inputAdress" class="form-label">*Adress</label>
-  <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
-  
-  
-  <label for="inputPostnr" class="form-label">*Postnummer</label>
-  <input type="number" class="form-control" id="inputPostnr" placeholder="Postnummer">
-  
-  <label for="inputOrt" class="form-label">*Ort</label>
-  <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
-  
-  <label for="inputTel" class="form-label">Telefon</label>
-  <input type="tel" class="form-control" id="inputTel" placeholder="Telefon">
-=======
-      <label for="inputTel" class="form-label">Telefon</label>
-      <input type="tel" class="form-control" id="inputTel" placeholder="Telefon">
->>>>>>> Developer
+    
+  <form id="skickaOrder">
+        
+    <label for="inputNamn" class="form-label">*Namn</label>
+    <input type="text" class="form-control" id="inputNamn" placeholder="Namn">
+      
+    <label for="inputAdress" class="form-label">*Adress</label>
+    <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
+    
+    
+    <label for="inputPostnr" class="form-label">*Postnummer</label>
+    <input type="number" class="form-control" id="inputPostnr" placeholder="Postnummer">
+    
+    <label for="inputOrt" class="form-label">*Ort</label>
+    <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
+    
+    <label for="inputTel" class="form-label">Telefon</label>
+    <input type="tel" class="form-control" id="inputTel" placeholder="Telefon">
 
-      <label for="inputEpost" class="form-label mt-2">E-post</label>
-      <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
-  
-     <button type="submit" class="btn btn-primary m-2">Skicka din order</button>
-    </form>
-
-<<<<<<< HEAD
-  
-  
-  <label for="inputEpost" class="form-label mt-2">*E-post</label>
-  <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
-  
-  
-  <div class="mt-2" id="errorMeddelande"></div>
-  
-  <button type="submit" class="btn btn-primary m-2">Skicka din order</button>
+    <label for="inputEpost" class="form-label mt-2">*E-post</label>
+    <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
+    <div class="mt-2" id="errorMeddelande"></div>
+    
+    <button type="submit" class="btn btn-primary m-2">Skicka din order</button>
   </form>
-
-=======
-    <div id="errorMeddelande"></div>
->>>>>>> Developer
-  </div>
+ 
+</div>
   
   `
   const skickaOrder = document.querySelector<HTMLFormElement>("#skickaOrder")
