@@ -90,6 +90,8 @@ kassaBtn.addEventListener("click", () => {
   <div class="card card-body text-center">
 
   <h2>Kontaktuppgifter</h2>
+
+  <p class="fs-6 fw-lighter">Du måste fylla i alla fält som är * makerade.</p> 
   <hr>
   
   <form id="skickaOrder">
@@ -119,11 +121,11 @@ kassaBtn.addEventListener("click", () => {
   <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
   
   
+  <div class="mt-2" id="errorMeddelande"></div>
   
   <button type="submit" class="btn btn-primary m-2">Skicka din order</button>
   </form>
 
-  <div id="errorMeddelande"></div>
   </div>
   
   `
@@ -154,27 +156,24 @@ kassaBtn.addEventListener("click", () => {
         let felMsg:string [] = []
   
         if(!name){
-          felMsg.push("Du behöver skriva in ditt namn")
+          felMsg.push("Fyll i ditt namn")
         }
         if(!adress){
-          felMsg.push("Du behöver skriva in din adress")
+          felMsg.push("Fyll i din adress")
         }
-        if(!postnr){
-          felMsg.push("Du behöver skriva in ditt postnummer ")
-        }
-        if(postnr!.length < 6){
-          felMsg.push("Kontrollera ditt postnummer")
+        if(!postnr || postnr!.length < 6){
+          felMsg.push("Fyll i ditt postnummer (max 6 tecken)")
         }
         if(!ort){
-          felMsg.push("Du måste fylla i din ort")
+          felMsg.push("Fyll i din ort")
         }
         if(!epost){
-          felMsg.push("Du måste skriva in din email")
+          felMsg.push("Fyll i din email")
         }
          
         if(felMsg.length > 0){
 
-          errorMeddelandeEl!.innerHTML = "<ul>" + felMsg.map(msg => `<li>${msg}</li>`).join("") + "</ul>"
+          errorMeddelandeEl!.innerHTML = '<ul class="list-unstyled">' + felMsg.map(msg => `<li class="alert alert-danger">${msg}</li>`).join("") + "</ul>"
         }else{
           alert("klart")
         }
