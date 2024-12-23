@@ -1,5 +1,4 @@
-import { Apidata } from "./products.type.ts";
-// import { Product } from "./products.type.ts";
+import { Apidata, ApiDataProduct } from "./products.type.ts";
 
 const BASE_API = "https://www.bortakvall.se/api/v2"
 
@@ -21,7 +20,7 @@ export const getProductsId = async (id: number) => {
 		throw new Error(`Could not fetch todos. Status code was: ${res.status} ${res.statusText}`);
 	}
   
-	const data: Apidata = await res.json();
+	const data: ApiDataProduct = await res.json();
 
 	return data.data;
 }

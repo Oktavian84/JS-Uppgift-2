@@ -9,9 +9,15 @@ export interface Product {
     };
     stock_status: string;
     stock_quantity?: number;
+    quantity: number;
   }
 
   export interface Apidata {
     status: string;
     data: Product[];
+  }
+
+  export interface ApiDataProduct {
+    status: string;
+    data: Product;
   }
