@@ -126,7 +126,7 @@ kassaBtn.addEventListener("click", () => {
   `
   const skickaOrder = document.querySelector<HTMLFormElement>("#skickaOrder")
   const inputNamnEl = document.querySelector<HTMLInputElement>("#inputNamn")
-  const inputAdressEl = document.querySelector<HTMLInputElement>("#inputAdress")
+  const inputAdressEl = document.querySelector<HTMLInputElement>("#inputAddress")
   const inputPostnrEl = document.querySelector<HTMLInputElement>("#inputPostnr")
   const inputOrtEl = document.querySelector<HTMLInputElement>("#inputOrt")
   const inputEpostEl = document.querySelector<HTMLInputElement>("#inputEpost") 
@@ -159,18 +159,28 @@ kassaBtn.addEventListener("click", () => {
         if(!postnr){
           felMsg.push("Du behöver skriva in ditt postnummer")
         }
+        if(postnr!.length <= 6){
+          felMsg.push("Du måste skriva in 6 nummer")
+        }
         if(!ort){
           felMsg.push("Du måste fylla i din ort")
         }
         if(!epost){
           felMsg.push("Du måste skriva in din email")
+        }
+         
+        if(felMsg.length > 0){
+
+          errorMeddelandeEl!.innerHTML = "<ul>" + felMsg.map(msg => `<li>${msg}</li>`).join("") + "</ul>"
         }else{
           alert("klart")
         }
-         
-
-        errorMeddelandeEl!.innerHTML = "<ul>" + felMsg.map(msg => `<li>${msg}</li>`).join("") + "</ul>"
        
+        console.log(name)
+        console.log(adress)
+        console.log(postnr)
+        console.log(ort)
+        console.log(epost)
           
   
                 
