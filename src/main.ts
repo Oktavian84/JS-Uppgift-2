@@ -219,7 +219,13 @@ const renderCart = () => {
   const korg = document.querySelector("#korg") as HTMLDivElement;
 
   korg.innerHTML = "";
-  
+
+  if (cart.length === 0) {
+    const total = document.querySelector("#total") as HTMLDivElement;
+    total.classList.add("hide");
+    korg.innerHTML = `<p class="p-1">Din varukorg är tom.</p>`;
+    return;
+  }
   cart.forEach(item => {
     getProducts().then((products) => {
       const product = products.find (p => p.id === item.id);
