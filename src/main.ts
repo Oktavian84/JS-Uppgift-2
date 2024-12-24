@@ -94,52 +94,22 @@ kassaBtn.addEventListener("click", () => {
   </div>
   <hr>
   
-<<<<<<< HEAD
-  <div class="card card-body text-center">
-
-  <h2>Kontaktuppgifter</h2>
-
-  <p class="fs-6 fw-lighter">Du måste fylla i alla fält som är * makerade.</p> 
-  <hr>
-=======
   <div class="card card-body">
     <form id="skickaOrder">
       <label for="inputNamn" class="form-label">Namn</label>
       <input type="text" class="form-control" id="inputNamn" placeholder="Namn">
->>>>>>> Developer
   
       <label for="inputAdress" class="form-label">Adress</label>
       <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
   
-<<<<<<< HEAD
-  <label for="inputNamn" class="form-label">*Namn</label>
-  <input type="text" class="form-control" id="inputNamn" placeholder="Namn">
-=======
       <label for="inputPostnr" class="form-label">Postnummer</label>
       <input type="number" class="form-control" id="inputPostnr" placeholder="Postnummer">
->>>>>>> Developer
   
       <label for="inputOrt" class="form-label">Ort</label>
       <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
   
-<<<<<<< HEAD
-  
-  <label for="inputAdress" class="form-label">*Adress</label>
-  <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
-  
-  
-  <label for="inputPostnr" class="form-label">*Postnummer</label>
-  <input type="number" class="form-control" id="inputPostnr" placeholder="Postnummer">
-  
-  <label for="inputOrt" class="form-label">*Ort</label>
-  <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
-  
-  <label for="inputTel" class="form-label">Telefon</label>
-  <input type="tel" class="form-control" id="inputTel" placeholder="Telefon">
-=======
       <label for="inputTel" class="form-label">Telefon</label>
       <input type="tel" class="form-control" id="inputTel" placeholder="Telefon">
->>>>>>> Developer
 
       <label for="inputEpost" class="form-label mt-2">E-post</label>
       <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
@@ -147,21 +117,7 @@ kassaBtn.addEventListener("click", () => {
      <button type="submit" class="btn btn-primary m-2">Skicka din order</button>
     </form>
 
-<<<<<<< HEAD
-  
-  
-  <label for="inputEpost" class="form-label mt-2">*E-post</label>
-  <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
-  
-  
-  <div class="mt-2" id="errorMeddelande"></div>
-  
-  <button type="submit" class="btn btn-primary m-2">Skicka din order</button>
-  </form>
-
-=======
     <div id="errorMeddelande"></div>
->>>>>>> Developer
   </div>
   
   `
@@ -277,7 +233,7 @@ const renderCart = () => {
               <p class="m-2 rounded-3 border border-black d-flex justify-content-center">${item.quantity}</p>
             </div>
             <div class="d-flex flex-column justify-content-between">
-              <button class="btn btn-sm float-end" aria-label="Delete">🗑️</button>
+              <button class="btn btn-sm float-end delete-btn" aria-label="Delete" data-id="${item.id}">🗑️</button>
               <p class="p-2">Pris: ${item.price * item.quantity} kr</p>
             </div>
           </div>
@@ -286,5 +242,27 @@ const renderCart = () => {
         }
       });
     });
+
+    if (korg) {
+
+            korg.addEventListener("click", (e) => {
+              if ((e.target as HTMLButtonElement).classList.contains("delete-btn")) {
+
+                const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id"));
+                console.log("Deleting product with ID:", productId);
+
+                if (productId) {
+
+                  const cart: Product[] = getCart();
+                  const updatedCart = cart.filter(item => item.id !== Number(productId));
+            
+                  updateCart(updatedCart);
+                  renderCart();
+                }
+              }
+          });
+    }
 };
+
 renderCart();
+
