@@ -128,7 +128,6 @@ kassaBtn.addEventListener("click", () => {
   const inputOrtEl = document.querySelector<HTMLInputElement>("#inputOrt");
   const inputEpostEl = document.querySelector<HTMLInputElement>("#inputEpost"); 
   const errorMeddelandeEl = document.querySelector<HTMLDivElement>("#errorMeddelande");
-    
      
   
    
@@ -148,29 +147,28 @@ kassaBtn.addEventListener("click", () => {
         let felMsg:string [] = []
   
         if(!name){
-          felMsg.push("Du behöver skriva in ditt namn")
+          felMsg.push("Fyll i ditt namn")
         }
         if(!adress){
-          felMsg.push("Du behöver skriva in din adress")
+          felMsg.push("Fyll i din adress")
         }
-        if(!postnr){
-          felMsg.push("Du behöver skriva in ditt postnummer")
+        if(!postnr || postnr!.length < 6){
+          felMsg.push("Fyll i ditt postnummer (max 6 tecken)")
         }
         if(!ort){
-          felMsg.push("Du måste fylla i din ort")
+          felMsg.push("Fyll i din ort")
         }
         if(!epost){
-          felMsg.push("Du måste skriva in din email")
+          felMsg.push("Fyll i din email")
+        }
+         
+        if(felMsg.length > 0){
+
+          errorMeddelandeEl!.innerHTML = '<ul class="list-unstyled">' + felMsg.map(msg => `<li class="alert alert-danger">${msg}</li>`).join("") + "</ul>"
         }else{
           alert("klart")
         }
-         
-
-        errorMeddelandeEl!.innerHTML = "<ul>" + felMsg.map(msg => `<li>${msg}</li>`).join("") + "</ul>"
-       
           
-  
-                
       })
 })
 
@@ -222,6 +220,13 @@ const renderCart = () => {
   korg.innerHTML = "";
   let totalSum = 0;
   
+
+  if (cart.length === 0) {
+    const total = document.querySelector("#total") as HTMLDivElement;
+    total.classList.add("hide");
+    korg.innerHTML = `<p class="p-1">Din varukorg är tom.</p>`;
+    return;
+  }
   cart.forEach(item => {
     totalSum += item.price * item.quantity;
     getProducts().then((products) => {
@@ -236,7 +241,7 @@ const renderCart = () => {
               <p class="m-2 rounded-3 border border-black d-flex justify-content-center">${item.quantity}</p>
             </div>
             <div class="d-flex flex-column justify-content-between">
-              <button class="btn btn-lg float-end" aria-label="Delete">🗑️</button>
+              <button class="btn btn-sm float-end delete-btn" aria-label="Delete" data-id="${item.id}">🗑️</button>
               <p class="p-2">Pris: ${item.price * item.quantity} kr</p>
             </div>
           </div>
@@ -245,6 +250,27 @@ const renderCart = () => {
         }
       });
     });
+    
     totalsumman.innerHTML = `<h5 class="text-end">Totala summan: ${totalSum} kr</h5>`;
+    if (korg) {
+    
+            korg.addEventListener("click", (e) => {
+              if ((e.target as HTMLButtonElement).classList.contains("delete-btn")) {
+    
+                const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id"));
+                console.log("Deleting product with ID:", productId);
+    
+                if (productId) {
+    
+                  const cart: Product[] = getCart();
+                  const updatedCart = cart.filter(item => item.id !== Number(productId));
+            
+                  updateCart(updatedCart);
+                  renderCart();
+                }
+              }
+          });
+    }
   };
 renderCart();
+
