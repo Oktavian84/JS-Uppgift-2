@@ -4,26 +4,26 @@ import { getProducts, getProductsId } from "./api.ts"
 import { Product } from "./products.type.ts"
 
 const renderProducts = async () => {
-  
+  localStorage.clear()
   try {
     const products: Product[] = await getProducts();
     const itemCounter = document.querySelector<HTMLDivElement>(".counter-container")!;
-    itemCounter.innerHTML = `<h1 class="text-center p-2 m-1">There are ${products.length} diffrent candys to chose from!!</h1>`;
+    itemCounter.innerHTML = `<h1 class="candycounter text-center p-1 m-4 text-opacity-50">There are ${products.length} diffrent candys to chose from!! Please don't get fat!!</h1>`;
     const cards = document.querySelector<HTMLDivElement>("#cards")!;
     cards.innerHTML = products.map(product => {
       return `
-      <div class="card col-8 m-3 mt-5 p-3 border border-primary border-opacity-50 border-4 rounded-4" style="width: 18rem;">
-        <img src="https://www.bortakvall.se/${product.images.thumbnail}" class="card-img-top border border-danger border-opacity-50 border-4 rounded-4" alt="Bild på ${product.name}">
-        <div class="card-body">
-          <h5 class="card-title text-center">${product.name}</h5>
+      <div class="card1 col-8 m-3 mt-5 p-3 border-opacity-50 bg-black text-white">
+        <img src="https://www.bortakvall.se/${product.images.thumbnail}" class="card-img-top product-img border-opacity-50" alt="Bild på ${product.name}">
+        <div class="card-body mt-3 candyName">
+          <h5 class="text-center candy">${product.name}</h5>
         </div>
-        <div class="text-center">
-          <p>Price: ${product.price} kr</p>
-          <p>Status: ${product.stock_status}</p>
+        <div class="text-center mt-3">
+          <p class="price">Price: ${product.price} kr</p>
+          <p class="price">Status: ${product.stock_status}</p>
         </div>
-        <div class="card-body d-flex flex-row justify-content-evenly">
-          <button class="btn btn-primary info-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions" data-id="${product.id}">Info</button>
-          <button class="btn btn-danger buy-btn" data-id="${product.id}">Köp</button>
+        <div class="card-body d-flex flex-row justify-content-evenly mt-4">
+          <button class="btn btn-primary btn-lg info-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions" data-id="${product.id}">Info</button>
+          <button class="btn btn-danger btn-lg buy-btn" data-id="${product.id}">Köp</button>
         </div>
       </div>`
     }).join("");
@@ -37,13 +37,13 @@ const renderProducts = async () => {
         productsInfo.innerHTML = "";
         productsInfo.innerHTML = `
           <div class="d-flex flex-column justify-content-center align-items-center text">
-            <h1 class="card-title text-center">${products.name}</h1>
-            <img src="https://www.bortakvall.se/${products.images.thumbnail}" class="card-img-top border border-black border-opacity-75 border-4 rounded-4 w-75 m-3" alt="Bild på ${products.name}">
+            <h1 class="candyTitle text-center">${products.name}</h1>
+            <img src="https://www.bortakvall.se/${products.images.thumbnail}" class="card-img-top productLargeImg border-opacity-75 w-50 m-3" alt="Bild på ${products.name}">
             <div class="d-flex flex-row justify-content-evenly gap-5 text-center m-2 fs-3">
-              <p class="card-title">Price: ${products.price}kr</p>
-              <p class="card-title">Status: ${products.stock_status}</p>
+              <p class="candyPrice">Price: ${products.price}kr</p>
+              <p class="candyPrice">Status: ${products.stock_status}</p>
             </div>
-            <div class="text-center fs-4 p-3">
+            <div class="text-center fs-4 p-3 candyStatus">
               <p class="card-title">${products.description}</p>
             </div>
           </div>`
@@ -114,20 +114,20 @@ kassaBtn.addEventListener("click", () => {
       <label for="inputEpost" class="form-label mt-2">E-post</label>
       <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
   
-     <button type="submit" class="btn btn-primary m-2">Skicka din order</button>
+      <button type="submit" class="btn btn-primary m-2">Skicka din order</button>
     </form>
 
     <div id="errorMeddelande"></div>
   </div>
   
   `
-  const skickaOrder = document.querySelector<HTMLFormElement>("#skickaOrder")
-  const inputNamnEl = document.querySelector<HTMLInputElement>("#inputNamn")
-  const inputAdressEl = document.querySelector<HTMLInputElement>("#inputAdress")
-  const inputPostnrEl = document.querySelector<HTMLInputElement>("#inputPostnr")
-  const inputOrtEl = document.querySelector<HTMLInputElement>("#inputOrt")
-  const inputEpostEl = document.querySelector<HTMLInputElement>("#inputEpost") 
-  const errorMeddelandeEl = document.querySelector<HTMLDivElement>("#errorMeddelande")
+  const skickaOrder = document.querySelector<HTMLFormElement>("#skickaOrder");
+  const inputNamnEl = document.querySelector<HTMLInputElement>("#inputNamn");
+  const inputAdressEl = document.querySelector<HTMLInputElement>("#inputAdress");
+  const inputPostnrEl = document.querySelector<HTMLInputElement>("#inputPostnr");
+  const inputOrtEl = document.querySelector<HTMLInputElement>("#inputOrt");
+  const inputEpostEl = document.querySelector<HTMLInputElement>("#inputEpost"); 
+  const errorMeddelandeEl = document.querySelector<HTMLDivElement>("#errorMeddelande");
     
      
   
@@ -210,7 +210,6 @@ const addToCart = (productId: number): void => {
         collapseBtn.setAttribute("aria-expanded", "true");
         collapseBtn.classList.remove("collapsed");
       }
-
     }
   });
 };
@@ -218,23 +217,26 @@ const addToCart = (productId: number): void => {
 const renderCart = () => {
   const cart: Product[] = getCart();
   const korg = document.querySelector("#korg") as HTMLDivElement;
+  const totalsumman = document.querySelector("#totalasumman") as HTMLDivElement;
 
   korg.innerHTML = "";
+  let totalSum = 0;
   
   cart.forEach(item => {
+    totalSum += item.price * item.quantity;
     getProducts().then((products) => {
       const product = products.find (p => p.id === item.id);
-     
+      
       if (product) {
         korg.innerHTML += `
           <div class="d-flex justify-content-between">
-            <img src="https://www.bortakvall.se/${item.images.thumbnail}" alt="Product image" class="w-25 m-2">
+            <img src="https://www.bortakvall.se/${item.images.thumbnail}" alt="Product image" class="w-25 m-2 product-img">
             <div class="d-flex flex-column justify-content-between">
               <p>${item.name}</p>
               <p class="m-2 rounded-3 border border-black d-flex justify-content-center">${item.quantity}</p>
             </div>
             <div class="d-flex flex-column justify-content-between">
-              <button class="btn btn-sm float-end" aria-label="Delete">🗑️</button>
+              <button class="btn btn-lg float-end" aria-label="Delete">🗑️</button>
               <p class="p-2">Pris: ${item.price * item.quantity} kr</p>
             </div>
           </div>
@@ -243,5 +245,6 @@ const renderCart = () => {
         }
       });
     });
-};
+    totalsumman.innerHTML = `<h5 class="text-end">Totala summan: ${totalSum} kr</h5>`;
+  };
 renderCart();
