@@ -4,7 +4,6 @@ import { getProducts, getProductsId } from "./api.ts"
 import { Product } from "./products.type.ts"
 
 const renderProducts = async () => {
-  localStorage.clear()
   try {
     const products: Product[] = await getProducts();
     const itemCounter = document.querySelector<HTMLDivElement>(".counter-container")!;
