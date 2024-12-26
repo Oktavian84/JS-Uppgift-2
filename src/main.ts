@@ -232,23 +232,20 @@ const renderCart = () => {
   }
   cart.forEach(item => {
     totalSum += item.price * item.quantity;
-
-      
-      
-        korg.innerHTML += `
-          <div class="d-flex justify-content-between">
-            <img src="https://www.bortakvall.se/${item.images.thumbnail}" alt="Product image" class="w-25 m-2 product-img">
-            <div class="d-flex flex-column justify-content-between">
-              <p>${item.name}</p>
-              <p class="m-2 rounded-3 border border-black d-flex justify-content-center">${item.quantity}</p>
-            </div>
-            <div class="d-flex flex-column justify-content-between">
-              <button class="btn btn-sm float-end delete-btn" aria-label="Delete" data-id="${item.id}">🗑️</button>
-              <p class="p-2">Pris: ${item.price * item.quantity} kr</p>
-            </div>
-          </div>
-          <hr>
-          `;
+    korg.innerHTML += `
+      <div class="d-flex justify-content-between">
+        <img src="https://www.bortakvall.se/${item.images.thumbnail}" alt="Product image" class="w-25 m-2 product-img">
+        <div class="d-flex flex-column justify-content-between">
+          <p>${item.name}</p>
+          <p class="m-2 rounded-3 border border-black d-flex justify-content-center">${item.quantity}</p>
+        </div>
+        <div class="d-flex flex-column justify-content-between">
+          <button class="btn btn-sm float-end delete-btn" aria-label="Delete" data-id="${item.id}">🗑️</button>
+          <p class="p-2">Pris: ${item.price * item.quantity} kr</p>
+        </div>
+      </div>
+      <hr>
+      `;
     });
     
     totalsumman.innerHTML = `<h5 class="text-end">Totala summan: ${totalSum} kr</h5>`;
