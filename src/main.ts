@@ -77,6 +77,8 @@ kassaBtn.addEventListener("click", () => {
   kassaEl?.classList.remove("hide")
   const div = document.querySelector("#cards")!;
   div.classList.add("hide")
+  const itemCounter = document.querySelector<HTMLDivElement>(".counter-container")!;
+  itemCounter.classList.add("hide")
   buyPage.innerHTML = `
   <div class="d-flex justify-content-between">
     <div>
@@ -152,7 +154,7 @@ kassaBtn.addEventListener("click", () => {
         if(!adress){
           felMsg.push("Fyll i din adress")
         }
-        if(!postnr || postnr!.length < 6){
+        if(!postnr || postnr!.length < 6 || postnr!.length > 6){
           felMsg.push("Fyll i ditt postnummer (max 6 tecken)")
         }
         if(!ort){
@@ -167,6 +169,7 @@ kassaBtn.addEventListener("click", () => {
           errorMeddelandeEl!.innerHTML = '<ul class="list-unstyled">' + felMsg.map(msg => `<li class="alert alert-danger">${msg}</li>`).join("") + "</ul>"
         }else{
           alert("klart")
+          errorMeddelandeEl!.innerHTML = ""
         }
           
       })
