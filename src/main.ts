@@ -10,6 +10,7 @@ const renderProducts = async () => {
     itemCounter.innerHTML = `<h1 class="candycounter text-center p-1 m-4 text-opacity-50">There are ${products.length} diffrent candys to chose from!! Please don't get fat!!</h1>`;
     const cards = document.querySelector<HTMLDivElement>("#cards")!;
     cards.innerHTML = products.map(product => {
+      const outOfStock = product.stock_status === "outofstock";
       return `
       <div class="card1 col-8 m-3 mt-5 p-3 border-opacity-50 bg-black text-white">
         <img src="https://www.bortakvall.se/${product.images.thumbnail}" class="card-img-top product-img border-opacity-50" alt="Bild på ${product.name}">
@@ -22,7 +23,7 @@ const renderProducts = async () => {
         </div>
         <div class="card-body d-flex flex-row justify-content-evenly mt-4">
           <button class="btn btn-primary btn-lg info-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions" data-id="${product.id}">Info</button>
-          <button class="btn btn-danger btn-lg buy-btn" data-id="${product.id}">Köp</button>
+          <button class="btn btn-danger btn-lg buy-btn" data-id="${product.id} ${outOfStock ? 'disabled' : ""}">Köp</button>
         </div>
       </div>`
     }).join("");
@@ -228,10 +229,9 @@ const renderCart = () => {
   }
   cart.forEach(item => {
     totalSum += item.price * item.quantity;
-    getProducts().then((products) => {
-      const product = products.find (p => p.id === item.id);
+
       
-      if (product) {
+      
         korg.innerHTML += `
           <div class="d-flex justify-content-between">
             <img src="https://www.bortakvall.se/${item.images.thumbnail}" alt="Product image" class="w-25 m-2 product-img">
@@ -246,8 +246,6 @@ const renderCart = () => {
           </div>
           <hr>
           `;
-        }
-      });
     });
     
     totalsumman.innerHTML = `<h5 class="text-end">Totala summan: ${totalSum} kr</h5>`;

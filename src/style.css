@@ -67,6 +67,7 @@ body {
     font-family: 'Monoton', sans-serif;
     color: whitesmoke;
     text-shadow: 0 0 10px black, 0 0 20px black;
+    word-spacing: 20px;
 }
 
 .productLargeImg {
