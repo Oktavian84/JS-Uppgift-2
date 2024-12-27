@@ -26,6 +26,7 @@ const collapseExample = document.querySelector("#collapseExample") as HTMLElemen
 const renderProducts = async () => {
   try {
     const products: Product[] = await getProducts();
+    products.sort((a, b) => a.name.localeCompare(b.name));
     itemCounter.innerHTML = `
     <h1 class="candycounter text-center p-1 m-4 text-opacity-50">There are ${products.length} diffrent candys to chose from!! Please don't get fat!!</h1>
     `;
