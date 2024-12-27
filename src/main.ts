@@ -29,7 +29,7 @@ const renderProducts = async () => {
     const inStockCount = products.filter(product => product.stock_status !== "outofstock").length;
     products.sort((a, b) => a.name.localeCompare(b.name));
     itemCounter.innerHTML = `
-    <h1 class="candycounter text-center p-1 m-4 text-opacity-50">Det finns ${inStockCount} olika sorter godis i lager av ${products.length} möjliga att välja på!! Tänk på din vikt!!</h1>
+    <h1 class="candycounter text-center p-1 m-4 text-opacity-50">Det finns ${inStockCount} av ${products.length} godis sorter i lager!! Tänk på din vikt!!</h1>
     `;
     
     cards.innerHTML = products.map(product => {

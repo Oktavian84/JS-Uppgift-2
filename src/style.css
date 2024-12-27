@@ -3,9 +3,9 @@ body {
 }
 
 .candycounter {
-    font-family: 'Henny Penny', sans-serif;
+    font-family: 'Bungee Spice', sans-serif;
     color: white;
-    text-shadow: 0 0 20px orange, 0 0 40px orange;
+    text-shadow: 0 0 1px white, 0 0 2px white;
 }
 
 .hide {
@@ -22,31 +22,33 @@ body {
 }
 
 .product-img {
-    border: 2px solid orange;
+    border: 2px solid plum;
     border-radius: 15px;
-    box-shadow: 0 0 7px rgb(255, 208, 120), 0 0 14px rgb(255, 208, 120);
+    box-shadow: 0 0 7px pink, 0 0 14px pink;
 }
 
 .card1 {
     width: 18rem;
     height: 30rem;
-    border: 5px double white;
+    border: 5px double plum;
     border-radius: 30px;
-    box-shadow: 0 0 10px plum, 0 0 20px plum;
+    box-shadow: 0 0 7px purple, 0 0 14px purple;
 }
 
 .price {
     margin: 0px;
     padding: 0px;
-    color: rgb(46, 235, 46);
-    font-family: 'Mystery Quest', sans-serif;
-    font-size: 0.9em;
+    color: orange;
+    font-family: 'Spicy Rice', sans-serif;
+    font-size: 1em;
+    /* text-shadow: 0 0 1px white, 0 0 2px white; */
 }
 
 .candy {
     color: pink;
     font-family: 'Mystery Quest', sans-serif;
     font-size: 1.05em;
+    text-shadow: 0 0 2px red, 0 0 4px red;
 }
 
 .buttonsection {
@@ -54,15 +56,20 @@ body {
 }
 
 .info-btn {
-    border: 2px solid blue;
-    box-shadow: 0 0 10px rgb(80, 80, 255), 0 0 20px rgb(80, 80, 255);
+    border: 2px solid purple;
+    box-shadow: 0 0 10px plum, 0 0 20px plum;
     width: 80px;
+    background: linear-gradient(120deg,orange, rgb(247, 69, 247), rgb(39, 125, 255), rgb(24, 224, 24), orange, rgb(9, 103, 255));
+    color: black;
+    text-shadow: 0 0 2px red, 0 0 4px red;
+    font-family: 'Mystery Quest', sans-serif;
 }
 
 .buy-btn {
     border: 2px solid red;
     box-shadow: 0 0 8px red, 0 0 16px red;
     width: 80px;
+    font-family: 'Mystery Quest', sans-serif;
 }
 
 .disabled {
@@ -84,21 +91,22 @@ body {
 }
 
 .productLargeImg {
-    border: 8px double orange;
+    border: 6px double purple;
     border-radius: 20px;
-    box-shadow: 0 0 20px plum, 0 0 40px plum;   
+    box-shadow: 0 0 10px plum, 0 0 20px plum;   
 }
 
 .candyPrice {
-    font-family: 'Henny Penny', sans-serif;
-    color:red;
-    text-shadow: 0 0 3px white, 0 0 6px white;
-    word-spacing: 3px;
+    font-family: 'Mystery Quest', sans-serif;
+    color:pink;
+    text-shadow: 0 0 3px black, 0 0 6px black;
+    word-spacing: 1px;
+    font-size: 2rem;
 }
 
 .candyStatus {
-    font-family: 'Mystery Quest', sans-serif;
-    color: white;
-    text-shadow: 0 0 7px black, 0 0 14px black;
-    word-spacing: 3px;
+    font-family: 'Spicy Rice', sans-serif;
+    color: red;
+    text-shadow: 0 0 2px black, 0 0 4px black;
+    word-spacing: 8px;
 }
