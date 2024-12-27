@@ -74,9 +74,8 @@ const renderProducts = async () => {
 renderProducts();
 
 const kassaBtn = document.querySelector("#kassaBtn") as HTMLButtonElement;
-const buyPage = document.querySelector("#buyPage") as HTMLDivElement;
 const kundkorgEl = document.querySelector("#kundkorg") as HTMLDivElement;
-const kassaEl = document.querySelector("#kassa") as HTMLDivElement;
+const kassaEl = document.querySelector(".kassa") as HTMLDivElement;
 
 
 
