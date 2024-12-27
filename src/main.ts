@@ -3,12 +3,33 @@ import "./style.css";
 import { getProducts, getProductsId } from "./api.ts"
 import { Product } from "./products.type.ts"
 
+const itemCounter = document.querySelector(".counter-container") as HTMLDivElement;
+const cards = document.querySelector("#cards") as HTMLDivElement;
+const productsInfo = document.querySelector(".offcanvas-body") as HTMLDivElement;
+const skickaOrder = document.querySelector("#skickaOrder") as HTMLFormElement;
+const inputNamnEl = document.querySelector("#inputNamn") as HTMLInputElement;
+const inputAdressEl = document.querySelector("#inputAddress") as HTMLInputElement;
+const inputPostnrEl = document.querySelector("#inputPostnr") as HTMLInputElement;
+const inputOrtEl = document.querySelector("#inputOrt") as HTMLInputElement;
+const inputEpostEl = document.querySelector("#inputEpost") as HTMLInputElement; 
+const errorMeddelandeEl = document.querySelector("#errorMeddelande") as HTMLDivElement;
+const kassaBtn = document.querySelector("#kassaBtn") as HTMLButtonElement;
+const kundkorgEl = document.querySelector("#kundkorg") as HTMLDivElement;
+const kassaEl = document.querySelector(".kassa") as HTMLDivElement;
+const korg = document.querySelector("#varukorgKassa") as HTMLDivElement;
+const totalsumman = document.querySelector("#kassaTotal") as HTMLDivElement;
+const total = document.querySelector("#total") as HTMLDivElement;
+const btnkassa = document.querySelector("#orderBtn") as HTMLButtonElement;
+const collapseBtn = document.querySelector("#collapseBtn") as HTMLButtonElement;
+const collapseExample = document.querySelector("#collapseExample") as HTMLElement;
+
 const renderProducts = async () => {
   try {
     const products: Product[] = await getProducts();
-    const itemCounter = document.querySelector(".counter-container") as HTMLDivElement;
-    itemCounter.innerHTML = `<h1 class="candycounter text-center p-1 m-4 text-opacity-50">There are ${products.length} diffrent candys to chose from!! Please don't get fat!!</h1>`;
-    const cards = document.querySelector("#cards") as HTMLDivElement;
+    itemCounter.innerHTML = `
+    <h1 class="candycounter text-center p-1 m-4 text-opacity-50">There are ${products.length} diffrent candys to chose from!! Please don't get fat!!</h1>
+    `;
+    
     cards.innerHTML = products.map(product => {
       const outOfStock = product.stock_status === "outofstock";
       const btnClass = outOfStock
@@ -17,7 +38,6 @@ const renderProducts = async () => {
       const btnText = outOfStock 
       ? "Slut" 
       : "Köp"
-      
       
       return `
       <div class="card1 col-8 m-3 mt-5 p-3 border-opacity-50 bg-black text-white">
@@ -41,7 +61,6 @@ const renderProducts = async () => {
       button.addEventListener("click", async (e) => {
         const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id-info"));
         const products: Product = await getProductsId(productId);
-        const productsInfo = document.querySelector<HTMLDivElement>(".offcanvas-body")!;
         productsInfo.innerHTML = "";
         productsInfo.innerHTML = `
           <div class="d-flex flex-column justify-content-center align-items-center text">
@@ -63,139 +82,110 @@ const renderProducts = async () => {
       button.addEventListener("click", (e) => {
       const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id"));
       addToCart(Number(productId));
+      });
     });
-   });
   
   } catch (error) {
     console.error("Fel vid hämtning av produkter:", error);
   }
+
 };
 
 renderProducts();
 
-const kassaBtn = document.querySelector("#kassaBtn") as HTMLButtonElement;
-const kundkorgEl = document.querySelector("#kundkorg") as HTMLDivElement;
-const kassaEl = document.querySelector(".kassa") as HTMLDivElement;
-
-
-
 kassaBtn.addEventListener("click", () => {
-  kundkorgEl.classList.add("hide")
-  kassaEl?.classList.remove("hide")
-  const div = document.querySelector("#cards")!;
-  div.classList.add("hide")
-  const itemCounter = document.querySelector<HTMLDivElement>(".counter-container")!;
-  itemCounter.classList.add("hide")
+  kundkorgEl.classList.add("hide");
+  kassaEl?.classList.remove("hide");
+  cards.classList.add("hide");
+  itemCounter.classList.add("hide");
 
-  const renderkassa = () =>{
+  const renderkassa = () => {
     const cart: Product[] = getCart();
-    const korg = document.querySelector("#varukorgKassa") as HTMLDivElement;
-  const totalsumman = document.querySelector("#kassaTotal") as HTMLDivElement;
+    korg.innerHTML = "";
+    let totalSum = 0
 
-  korg.innerHTML = "";
-  let totalSum = 0
+    if (cart.length === 0) {
+      total.classList.add("hide");
+      korg.innerHTML = `<p class="p-1">Din varukorg är tom.</p>`;
+      btnkassa.disabled = true;
+    }
 
-  if (cart.length === 0) {
-    const total = document.querySelector("#total") as HTMLDivElement;
-    total.classList.add("hide");
-    korg.innerHTML = `<p class="p-1">Din varukorg är tom.</p>`;
-    const btnkassa = document.querySelector("#orderBtn") as HTMLButtonElement
-    btnkassa.disabled = true
-  }
-
-  cart.forEach(item => {
-    totalSum += item.price * item.quantity;
-    korg.innerHTML += `
-      <div class="d-flex justify-content-between w-50 float-start p-4">
-        <img src="https://www.bortakvall.se/${item.images.thumbnail}" alt="Product image" class="w-25 m-2 product-img">
-        <div class="d-flex flex-column justify-content-between">
-          <p>${item.name}</p>
-          <p class="m-2 rounded-3 border border-black d-flex justify-content-center">${item.quantity}</p>
+    cart.forEach(item => {
+      totalSum += item.price * item.quantity;
+      korg.innerHTML += `
+        <div class="d-flex justify-content-between w-50 float-start p-4">
+          <img src="https://www.bortakvall.se/${item.images.thumbnail}" alt="Product image" class="w-25 m-2 product-img">
+          <div class="d-flex flex-column justify-content-between">
+            <p>${item.name}</p>
+            <p class="m-2 rounded-3 border border-black d-flex justify-content-center">${item.quantity}</p>
+          </div>
+          <div class="d-flex flex-column justify-content-between">
+            <button class="btn btn-sm float-end delete-btn" aria-label="Delete" data-id="${item.id}">🗑️</button>
+            <p class="p-2">Pris: ${item.price * item.quantity} kr</p>
+          </div>
         </div>
-        <div class="d-flex flex-column justify-content-between">
-          <button class="btn btn-sm float-end delete-btn" aria-label="Delete" data-id="${item.id}">🗑️</button>
-          <p class="p-2">Pris: ${item.price * item.quantity} kr</p>
-        </div>
-      </div>
-      `;
+        `;
     });
     
     totalsumman.innerHTML = `<h5 class="text-end">Totala summan: ${totalSum} kr</h5>`;
+    
     if (korg) {
-    
-            korg.addEventListener("click", (e) => {
-              if ((e.target as HTMLButtonElement).classList.contains("delete-btn")) {
-    
-                const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id"));
-                console.log("Deleting product with ID:", productId);
-    
-                if (productId) {
-    
-                  const cart: Product[] = getCart();
-                  const updatedCart = cart.filter(item => item.id !== Number(productId));
+      korg.addEventListener("click", (e) => {
+              
+        if ((e.target as HTMLButtonElement).classList.contains("delete-btn")) {
+          const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id"));
+          
+          if (productId) {
+            const cart: Product[] = getCart();
+            const updatedCart = cart.filter(item => item.id !== Number(productId));
             
-                  updateCart(updatedCart);
-                  renderkassa();
-                }
-              }
-          });
+            updateCart(updatedCart);
+            renderkassa();
+          }
+        }
+      });
     }
   }
 
   renderkassa()
-  
-  
-  const skickaOrder = document.querySelector<HTMLFormElement>("#skickaOrder");
-  const inputNamnEl = document.querySelector<HTMLInputElement>("#inputNamn");
-  const inputAdressEl = document.querySelector<HTMLInputElement>("#inputAddress");
-  const inputPostnrEl = document.querySelector<HTMLInputElement>("#inputPostnr");
-  const inputOrtEl = document.querySelector<HTMLInputElement>("#inputOrt");
-  const inputEpostEl = document.querySelector<HTMLInputElement>("#inputEpost"); 
-  const errorMeddelandeEl = document.querySelector<HTMLDivElement>("#errorMeddelande");
-     
-  
    
-      
-      skickaOrder?.addEventListener('submit', (e: Event) =>{
+  skickaOrder?.addEventListener('submit', (e: Event) =>{
+    
+    e.preventDefault();
+    
+    const name = inputNamnEl?.value.trim()
+    const adress = inputAdressEl?.value.trim()
+    const postnr = inputPostnrEl?.value.trim()
+    const ort = inputOrtEl?.value.trim()
+    const epost = inputEpostEl?.value.trim()
         
-        
-        e.preventDefault();
-        
-        
-        const name = inputNamnEl?.value.trim()
-        const adress = inputAdressEl?.value.trim()
-        const postnr = inputPostnrEl?.value.trim()
-        const ort = inputOrtEl?.value.trim()
-        const epost = inputEpostEl?.value.trim()
-        
-        let felMsg:string [] = []
+    let felMsg:string [] = []
   
-        if(!name){
-          felMsg.push("Fyll i ditt namn")
-        }
-        if(!adress){
-          felMsg.push("Fyll i din adress")
-        }
-        if(!postnr || postnr!.length < 6 || postnr!.length > 6){
-          felMsg.push("Fyll i ditt postnummer (max 6 tecken)")
-        }
-        if(!ort){
-          felMsg.push("Fyll i din ort")
-        }
-        if(!epost){
-          felMsg.push("Fyll i din email")
-        }
-         
-        if(felMsg.length > 0){
-
-          errorMeddelandeEl!.innerHTML = '<ul class="list-unstyled">' + felMsg.map(msg => `<li class="alert alert-danger">${msg}</li>`).join("") + "</ul>"
-        }else{
-          alert("klart")
-          errorMeddelandeEl!.innerHTML = ""
-        }
-          
-      })
+    if(!name) {
+      felMsg.push("Fyll i ditt namn")
+    }
+    if(!adress) {
+      felMsg.push("Fyll i din adress")
+    }
+    if(!postnr || postnr!.length < 6 || postnr!.length > 6) {
+      felMsg.push("Fyll i ditt postnummer (max 6 tecken)")
+    }
+    if(!ort) {
+      felMsg.push("Fyll i din ort")
+    }
+    if(!epost) {
+      felMsg.push("Fyll i din email")
+    }
+    
+    if(felMsg.length > 0) {
+      errorMeddelandeEl!.innerHTML = '<ul class="list-unstyled">' + felMsg.map(msg => `<li class="alert alert-danger">${msg}</li>`).join("") + "</ul>"
+    } else {
+        alert("klart")
+        errorMeddelandeEl!.innerHTML = ""
+      }    
+  })
 })
+
 const getCart = (): Product[] => {
   const cart = localStorage.getItem("cart");
   return cart ? JSON.parse(cart) : [];
@@ -231,9 +221,6 @@ const addToCart = (productId: number) => {
       
       updateCart(cart);
       renderCart();
-
-      const collapseBtn = document.querySelector("#collapseBtn") as HTMLButtonElement;
-      const collapseExample = document.querySelector("#collapseExample") as HTMLElement;
       
       if (collapseBtn && collapseExample) {
         collapseExample.classList.add("show");
@@ -278,26 +265,23 @@ const renderCart = () => {
       `;
     });
     
-    totalsumman.innerHTML = `<h5 class="text-end">Totala summan: ${totalSum} kr</h5>`;
-    if (korg) {
-    
-            korg.addEventListener("click", (e) => {
-              if ((e.target as HTMLButtonElement).classList.contains("delete-btn")) {
-    
-                const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id-delete"));
-                console.log("Deleting product with ID:", productId);
-                
-                if (productId) {
+  totalsumman.innerHTML = `<h5 class="text-end">Totala summan: ${totalSum} kr</h5>`;
+  if (korg) {
+    korg.addEventListener("click", (e) => {
+      if ((e.target as HTMLButtonElement).classList.contains("delete-btn")) {
+        const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id-delete"));
                   
-                  const cart: Product[] = getCart();
-                  const updatedCart = cart.filter(item => item.id !== Number(productId));
-                  
-                  updateCart(updatedCart);
-                  renderCart();
-                  totalsumman.innerHTML = "";
-                }
-              }
-          });
-    }
-  };
+        if (productId) {
+          const cart: Product[] = getCart();
+          const updatedCart = cart.filter(item => item.id !== Number(productId));
+                    
+          updateCart(updatedCart);
+          renderCart();
+          totalsumman.innerHTML = "";
+        }
+      }
+    });
+  }
+};
+
 renderCart();
