@@ -66,9 +66,8 @@ const renderProducts = async () => {
 renderProducts();
 
 const kassaBtn = document.querySelector("#kassaBtn") as HTMLButtonElement;
-const buyPage = document.querySelector("#buyPage") as HTMLDivElement;
 const kundkorgEl = document.querySelector("#kundkorg") as HTMLDivElement;
-const kassaEl = document.querySelector("#kassa") as HTMLDivElement;
+const kassaEl = document.querySelector(".kassa") as HTMLDivElement;
 
 
 
@@ -79,50 +78,66 @@ kassaBtn.addEventListener("click", () => {
   div.classList.add("hide")
   const itemCounter = document.querySelector<HTMLDivElement>(".counter-container")!;
   itemCounter.classList.add("hide")
-  buyPage.innerHTML = `
-  <div class="d-flex justify-content-between">
-    <div>
-      <img src="src/imges/img1.jpg" alt="en bild som är 300 gånger 300" class="h-25 m-2 ">
-      <p class="">Gott och Blandat</p>
-    </div>
-    <div class="m-3">
-      <p class="m-2 rounded-3 border border-black d-flex justify-content-center"> 1 </p>
-      <button class="btn btn-sm " aria-label="Delete ">🗑️</button>
-      <p class="p-2" >Pris: 20kr</p>
-    </div>
-  </div>    
-  <div>
-    <p>Totala Summan:<p>
-  </div>
-  <hr>
-  
-  <div class="card card-body">
-    <form id="skickaOrder">
-      <label for="inputNamn" class="form-label">Namn</label>
-      <input type="text" class="form-control" id="inputNamn" placeholder="Namn">
-  
-      <label for="inputAdress" class="form-label">Adress</label>
-      <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
-  
-      <label for="inputPostnr" class="form-label">Postnummer</label>
-      <input type="number" class="form-control" id="inputPostnr" placeholder="Postnummer">
-  
-      <label for="inputOrt" class="form-label">Ort</label>
-      <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
-  
-      <label for="inputTel" class="form-label">Telefon</label>
-      <input type="tel" class="form-control" id="inputTel" placeholder="Telefon">
 
-      <label for="inputEpost" class="form-label mt-2">E-post</label>
-      <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
-  
-      <button type="submit" class="btn btn-primary m-2">Skicka din order</button>
-    </form>
+  const renderkassa = () =>{
+    const cart: Product[] = getCart();
+    const korg = document.querySelector("#varukorgKassa") as HTMLDivElement;
+  const totalsumman = document.querySelector("#kassaTotal") as HTMLDivElement;
 
-    <div id="errorMeddelande"></div>
-  </div>
+  korg.innerHTML = "";
+  let totalSum = 0
+
+  if (cart.length === 0) {
+    const total = document.querySelector("#total") as HTMLDivElement;
+    total.classList.add("hide");
+    korg.innerHTML = `<p class="p-1">Din varukorg är tom.</p>`;
+    const btnkassa = document.querySelector("#orderBtn") as HTMLButtonElement
+    btnkassa.disabled = true
+  }
+
+  cart.forEach(item => {
+    totalSum += item.price * item.quantity;
+    korg.innerHTML += `
+      <div class="d-flex justify-content-between">
+        <img src="https://www.bortakvall.se/${item.images.thumbnail}" alt="Product image" class="w-25 m-2 product-img">
+        <div class="d-flex flex-column justify-content-between">
+          <p>${item.name}</p>
+          <p class="m-2 rounded-3 border border-black d-flex justify-content-center">${item.quantity}</p>
+        </div>
+        <div class="d-flex flex-column justify-content-between">
+          <button class="btn btn-sm float-end delete-btn" aria-label="Delete" data-id="${item.id}">🗑️</button>
+          <p class="p-2">Pris: ${item.price * item.quantity} kr</p>
+        </div>
+      </div>
+      <hr>
+      `;
+    });
+    
+    totalsumman.innerHTML = `<h5 class="text-end">Totala summan: ${totalSum} kr</h5>`;
+    if (korg) {
+    
+            korg.addEventListener("click", (e) => {
+              if ((e.target as HTMLButtonElement).classList.contains("delete-btn")) {
+    
+                const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id"));
+                console.log("Deleting product with ID:", productId);
+    
+                if (productId) {
+    
+                  const cart: Product[] = getCart();
+                  const updatedCart = cart.filter(item => item.id !== Number(productId));
+            
+                  updateCart(updatedCart);
+                  renderkassa();
+                }
+              }
+          });
+    }
+  }
+
+  renderkassa()
   
-  `
+  
   const skickaOrder = document.querySelector<HTMLFormElement>("#skickaOrder");
   const inputNamnEl = document.querySelector<HTMLInputElement>("#inputNamn");
   const inputAdressEl = document.querySelector<HTMLInputElement>("#inputAddress");
