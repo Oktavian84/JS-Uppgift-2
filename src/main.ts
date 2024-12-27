@@ -98,7 +98,7 @@ kassaBtn.addEventListener("click", () => {
   cart.forEach(item => {
     totalSum += item.price * item.quantity;
     korg.innerHTML += `
-      <div class="d-flex justify-content-between">
+      <div class="d-flex justify-content-between w-50 float-start p-4">
         <img src="https://www.bortakvall.se/${item.images.thumbnail}" alt="Product image" class="w-25 m-2 product-img">
         <div class="d-flex flex-column justify-content-between">
           <p>${item.name}</p>
@@ -109,7 +109,6 @@ kassaBtn.addEventListener("click", () => {
           <p class="p-2">Pris: ${item.price * item.quantity} kr</p>
         </div>
       </div>
-      <hr>
       `;
     });
     
