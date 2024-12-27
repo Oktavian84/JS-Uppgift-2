@@ -32,7 +32,7 @@ body {
     height: 30rem;
     border: 10px double purple;
     border-radius: 30px;
-    box-shadow: 0 0 10px plum, 0 0 20px plum;
+    box-shadow: 0 0 7px plum, 0 0 14px plum;
 }
 
 .price {
@@ -40,11 +40,17 @@ body {
     padding: 0px;
     color: rgb(46, 235, 46);
     font-family: 'Mystery Quest', sans-serif;
+    font-size: 0.9em;
 }
 
 .candy {
     color: pink;
     font-family: 'Mystery Quest', sans-serif;
+    font-size: 1.05em;
+}
+
+.buttonsection {
+    margin-top: 30px;
 }
 
 .info-btn {
@@ -54,6 +60,13 @@ body {
 }
 
 .buy-btn {
+    border: 2px solid red;
+    box-shadow: 0 0 8px red, 0 0 16px red;
+    width: 80px;
+}
+
+.disabled {
+    cursor: not-allowed;
     border: 2px solid red;
     box-shadow: 0 0 8px red, 0 0 16px red;
     width: 80px;
@@ -84,6 +97,7 @@ body {
 
 .candyStatus {
     font-family: 'Mystery Quest', sans-serif;
-    color: black;
-    text-shadow: 0 0 1px red, 0 0 2px red;
+    color: white;
+    text-shadow: 0 0 7px black, 0 0 14px black;
+    word-spacing: 3px;
 }

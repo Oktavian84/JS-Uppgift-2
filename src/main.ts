@@ -6,24 +6,31 @@ import { Product } from "./products.type.ts"
 const renderProducts = async () => {
   try {
     const products: Product[] = await getProducts();
-    const itemCounter = document.querySelector<HTMLDivElement>(".counter-container")!;
+    const itemCounter = document.querySelector(".counter-container") as HTMLDivElement;
     itemCounter.innerHTML = `<h1 class="candycounter text-center p-1 m-4 text-opacity-50">There are ${products.length} diffrent candys to chose from!! Please don't get fat!!</h1>`;
-    const cards = document.querySelector<HTMLDivElement>("#cards")!;
+    const cards = document.querySelector("#cards") as HTMLDivElement;
     cards.innerHTML = products.map(product => {
       const outOfStock = product.stock_status === "outofstock";
+      const btnClass = outOfStock
+      ? "btn btn-danger btn-lg buy-btn disabled"
+      : "btn btn-danger btn-lg buy-btn"
+      const btnText = outOfStock 
+      ? "Slut" 
+      : "Köp"
+      
       return `
       <div class="card1 col-8 m-3 mt-5 p-3 border-opacity-50 bg-black text-white">
         <img src="https://www.bortakvall.se/${product.images.thumbnail}" class="card-img-top product-img border-opacity-50" alt="Bild på ${product.name}">
         <div class="card-body mt-3 candyName">
           <h5 class="text-center candy">${product.name}</h5>
         </div>
-        <div class="text-center mt-3">
+        <div class="text-center mt-4">
           <p class="price">Price: ${product.price} kr</p>
           <p class="price">Status: ${product.stock_status}</p>
         </div>
-        <div class="card-body d-flex flex-row justify-content-evenly mt-4">
-          <button class="btn btn-primary btn-lg info-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions" data-id="${product.id}">Info</button>
-          <button class="btn btn-danger btn-lg buy-btn" data-id="${product.id} ${outOfStock ? 'disabled' : ""}">Köp</button>
+        <div class="card-body d-flex flex-row justify-content-evenly buttonsection">
+          <button class="btn btn-primary btn-lg info-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions" data-id-info="${product.id}">Info</button>
+          <button class="${btnClass} ${outOfStock ? 'disabled' : ""}" data-id="${product.id}">${btnText}</button>
         </div>
       </div>`
     }).join("");
@@ -31,7 +38,7 @@ const renderProducts = async () => {
     const infoButtons = document.querySelectorAll(".info-btn");
     infoButtons.forEach((button) => {
       button.addEventListener("click", async (e) => {
-        const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id"));
+        const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id-info"));
         const products: Product = await getProductsId(productId);
         const productsInfo = document.querySelector<HTMLDivElement>(".offcanvas-body")!;
         productsInfo.innerHTML = "";
@@ -56,7 +63,7 @@ const renderProducts = async () => {
       const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id"));
       addToCart(Number(productId));
     });
-  });
+   });
   
   } catch (error) {
     console.error("Fel vid hämtning av produkter:", error);
@@ -194,22 +201,30 @@ const getCart = (): Product[] => {
   return cart ? JSON.parse(cart) : [];
 };
 
-const updateCart = (cart: Product[]): void => {
+const updateCart = (cart: Product[]) => {
   localStorage.setItem("cart", JSON.stringify(cart));
 };
 
-const addToCart = (productId: number): void => {
+const addToCart = (productId: number) => {
   if (!productId) return;
   const cart = getCart();
   
   getProducts().then((products) => {
     const product = products.find(p => p.id === productId);
     
-    if (product && product.id !== undefined) {
-      const existingProductIndex = cart.findIndex(item => item.id === product.id);
+    if (product) {
+      const existingProduct = cart.find(item => item.id === product.id);
       
-      if(existingProductIndex !== -1) {
-        cart[existingProductIndex!].quantity += 1;
+      if(existingProduct) {
+        const btnDisabled = document.querySelector(`[data-id="${product.id}"]`) as HTMLButtonElement;
+        existingProduct.quantity += 1;
+        
+        if (existingProduct.quantity === product.stock_quantity) {
+          btnDisabled.disabled = true;
+          btnDisabled.classList.add("disabled");
+          btnDisabled.innerText = "Slut";
+        } 
+        
       } else {
         cart.push({...product, quantity: 1});
       }
@@ -241,6 +256,7 @@ const renderCart = () => {
   if (cart.length === 0) {
     const total = document.querySelector("#total") as HTMLDivElement;
     total.classList.add("hide");
+    totalsumman.innerHTML = "";
     korg.innerHTML = `<p class="p-1">Din varukorg är tom.</p>`;
     return;
   }
@@ -254,7 +270,7 @@ const renderCart = () => {
           <p class="m-2 rounded-3 border border-black d-flex justify-content-center">${item.quantity}</p>
         </div>
         <div class="d-flex flex-column justify-content-between">
-          <button class="btn btn-sm float-end delete-btn" aria-label="Delete" data-id="${item.id}">🗑️</button>
+          <button class="btn btn-sm float-end delete-btn" aria-label="Delete" data-id-delete="${item.id}">🗑️</button>
           <p class="p-2">Pris: ${item.price * item.quantity} kr</p>
         </div>
       </div>
@@ -268,16 +284,17 @@ const renderCart = () => {
             korg.addEventListener("click", (e) => {
               if ((e.target as HTMLButtonElement).classList.contains("delete-btn")) {
     
-                const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id"));
+                const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id-delete"));
                 console.log("Deleting product with ID:", productId);
-    
+                
                 if (productId) {
-    
+                  
                   const cart: Product[] = getCart();
                   const updatedCart = cart.filter(item => item.id !== Number(productId));
-            
+                  
                   updateCart(updatedCart);
                   renderCart();
+                  totalsumman.innerHTML = "";
                 }
               }
           });

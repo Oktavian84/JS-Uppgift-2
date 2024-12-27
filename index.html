@@ -1,44 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Henny+Penny&family=Monoton&family=Mystery+Quest&family=Rubik+Moonrocks&display=swap"
-    rel="stylesheet">
-  <title>Bortakväll</title>
-</head>
-
-<body>
-  <header>
-    <nav class="navbar bg-body-tertiary">
-      <div class="container-fluid bg-black text-white">
-        <a class="navbar-brand" href="#">
-          <img src="LOGGA.jpg" alt="Logo" width="380" height="90" class="d-inline-block align-text-top"
-            style="border-radius: 20px" />
-        </a>
-
-        <!--Knapp till kassa-->
-        <p class="d-inline-flex gap-1">
-          <button id="collapseBtn" class="btn btn-xl me-3" type="button" data-bs-toggle="collapse"
-            data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
-            🧺
-          </button>
-        </p>
-      </div>
-    </nav>
-    <div class="d-flex justify-content-end z-3 position-absolute end-0">
-      <div class="collapse" id="collapseExample">
-        <div class="card card-body" id="kundkorg">
-          <div id="korg"></div>
-          <div id="totalasumman"></div>
-          <div id="total">
-            <p>Totala Summan:
-            <p>
+          <!--Knapp till kassa-->
+          <p class="d-inline-flex gap-1">
+            <button
+              id="collapseBtn"
+              class="btn btn-xl me-3"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#collapseExample"
+              aria-expanded="false"
+              aria-controls="collapseExample"
+            >
+              🧺
+            </button>
+          </p>
+        </div>
+      </nav>
+      <div class="d-flex justify-content-end z-3 position-absolute end-0">
+        <div class="collapse" id="collapseExample">
+          <div class="card card-body" id="kundkorg">
+            <div id="korg"></div>
+            <div id="totalasumman"></div>
+            <div id="total"></div>
+            <button class="btn btn-primary" id="kassaBtn">Till Kassan</button>
           </div>
           <button class="btn btn-primary" id="kassaBtn">Till Kassan</button>
         </div>
