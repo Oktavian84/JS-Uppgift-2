@@ -188,7 +188,6 @@ kassaBtn.addEventListener("click", () => {
           
       })
 })
-
 const getCart = (): Product[] => {
   const cart = localStorage.getItem("cart");
   return cart ? JSON.parse(cart) : [];
