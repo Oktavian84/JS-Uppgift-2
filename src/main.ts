@@ -117,7 +117,7 @@ kassaBtn.addEventListener("click", () => {
   `
   const skickaOrder = document.querySelector<HTMLFormElement>("#skickaOrder");
   const inputNamnEl = document.querySelector<HTMLInputElement>("#inputNamn");
-  const inputAdressEl = document.querySelector<HTMLInputElement>("#inputAdress");
+  const inputAdressEl = document.querySelector<HTMLInputElement>("#inputAddress");
   const inputPostnrEl = document.querySelector<HTMLInputElement>("#inputPostnr");
   const inputOrtEl = document.querySelector<HTMLInputElement>("#inputOrt");
   const inputEpostEl = document.querySelector<HTMLInputElement>("#inputEpost"); 
