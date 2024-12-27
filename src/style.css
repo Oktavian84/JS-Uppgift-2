@@ -84,15 +84,16 @@ body {
 }
 
 .productLargeImg {
-    border: 3px double black;
-    border-radius: 10px;
-    box-shadow: 0 0 20px plum, 0 0 40px plum;
+    border: 8px double orange;
+    border-radius: 20px;
+    box-shadow: 0 0 20px plum, 0 0 40px plum;   
 }
 
 .candyPrice {
     font-family: 'Henny Penny', sans-serif;
     color:red;
     text-shadow: 0 0 3px white, 0 0 6px white;
+    word-spacing: 3px;
 }
 
 .candyStatus {

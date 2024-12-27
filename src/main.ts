@@ -28,7 +28,7 @@ const renderProducts = async () => {
     const products: Product[] = await getProducts();
     products.sort((a, b) => a.name.localeCompare(b.name));
     itemCounter.innerHTML = `
-    <h1 class="candycounter text-center p-1 m-4 text-opacity-50">There are ${products.length} diffrent candys to chose from!! Please don't get fat!!</h1>
+    <h1 class="candycounter text-center p-1 m-4 text-opacity-50">Det finns ${products.length} olika godis sorter man kan välja på!! Tänk på din vikt!!</h1>
     `;
     
     cards.innerHTML = products.map(product => {
@@ -39,7 +39,9 @@ const renderProducts = async () => {
       const btnText = outOfStock 
       ? "Slut" 
       : "Köp"
-      
+      const stockStatus = outOfStock ? "outofstock" : product.stock_status;
+
+
       return `
       <div class="card1 col-8 m-3 mt-5 p-3 border-opacity-50 bg-black text-white">
         <img src="https://www.bortakvall.se/${product.images.thumbnail}" class="card-img-top product-img border-opacity-50" alt="Bild på ${product.name}">
@@ -47,8 +49,8 @@ const renderProducts = async () => {
           <h5 class="text-center candy">${product.name}</h5>
         </div>
         <div class="text-center mt-4">
-          <p class="price">Price: ${product.price} kr</p>
-          <p class="price">Status: ${product.stock_status}</p>
+          <p class="price">Pris: ${product.price} kr/st</p>
+          <p class="price">Status: ${stockStatus}</p>
         </div>
         <div class="card-body d-flex flex-row justify-content-evenly buttonsection">
           <button class="btn btn-primary btn-lg info-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasWithBothOptions" aria-controls="offcanvasWithBothOptions" data-id-info="${product.id}">Info</button>
@@ -62,14 +64,17 @@ const renderProducts = async () => {
       button.addEventListener("click", async (e) => {
         const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id-info"));
         const products: Product = await getProductsId(productId);
+        const outOfStock = products.stock_status === "outofstock";
+        const stockQuantity = outOfStock ? "" : products.stock_quantity;
+        const stockStatus = outOfStock ? "outofstock" : products.stock_status;
         productsInfo.innerHTML = "";
         productsInfo.innerHTML = `
           <div class="d-flex flex-column justify-content-center align-items-center text">
             <h1 class="candyTitle text-center">${products.name}</h1>
             <img src="https://www.bortakvall.se/${products.images.thumbnail}" class="card-img-top productLargeImg border-opacity-75 w-50 m-3" alt="Bild på ${products.name}">
             <div class="d-flex flex-row justify-content-evenly gap-5 text-center m-2 fs-3">
-              <p class="candyPrice">Price: ${products.price}kr</p>
-              <p class="candyPrice">Status: ${products.stock_status}</p>
+              <p class="candyPrice">Pris: ${products.price}kr/st</p>
+              <p class="candyPrice">Status: ${stockQuantity} ${stockStatus}</p>
             </div>
             <div class="text-center fs-4 p-3 candyStatus">
               <p class="card-title">${products.description}</p>
