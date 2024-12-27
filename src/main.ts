@@ -18,6 +18,7 @@ const renderProducts = async () => {
       ? "Slut" 
       : "Köp"
       
+      
       return `
       <div class="card1 col-8 m-3 mt-5 p-3 border-opacity-50 bg-black text-white">
         <img src="https://www.bortakvall.se/${product.images.thumbnail}" class="card-img-top product-img border-opacity-50" alt="Bild på ${product.name}">
