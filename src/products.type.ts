@@ -8,7 +8,7 @@ export interface Product {
       large?: string;
     };
     stock_status: string;
-    stock_quantity?: number;
+    stock_quantity: number;
     quantity: number;
   }
 
