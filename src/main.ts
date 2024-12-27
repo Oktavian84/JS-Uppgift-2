@@ -7,7 +7,8 @@ const itemCounter = document.querySelector(".counter-container") as HTMLDivEleme
 const cards = document.querySelector("#cards") as HTMLDivElement;
 const productsInfo = document.querySelector(".offcanvas-body") as HTMLDivElement;
 const skickaOrder = document.querySelector("#skickaOrder") as HTMLFormElement;
-const inputNamnEl = document.querySelector("#inputNamn") as HTMLInputElement;
+const inputFirstNameEl = document.querySelector<HTMLInputElement>("#inputFirstName");
+const inputLastNameEl = document.querySelector<HTMLInputElement>("#inputLastName");
 const inputAdressEl = document.querySelector("#inputAddress") as HTMLInputElement;
 const inputPostnrEl = document.querySelector("#inputPostnr") as HTMLInputElement;
 const inputOrtEl = document.querySelector("#inputOrt") as HTMLInputElement;
@@ -22,6 +23,7 @@ const total = document.querySelector("#total") as HTMLDivElement;
 const btnkassa = document.querySelector("#orderBtn") as HTMLButtonElement;
 const collapseBtn = document.querySelector("#collapseBtn") as HTMLButtonElement;
 const collapseExample = document.querySelector("#collapseExample") as HTMLElement;
+const orderComp = document.querySelector("#orderComp") as HTMLDivElement;
 
 const renderProducts = async () => {
   try {
@@ -155,42 +157,90 @@ kassaBtn.addEventListener("click", () => {
   }
 
   renderkassa()
-   
-  skickaOrder?.addEventListener('submit', (e: Event) =>{
-    
-    e.preventDefault();
-    
-    const name = inputNamnEl?.value.trim()
-    const adress = inputAdressEl?.value.trim()
-    const postnr = inputPostnrEl?.value.trim()
-    const ort = inputOrtEl?.value.trim()
-    const epost = inputEpostEl?.value.trim()
-        
-    let felMsg:string [] = []
   
-    if(!name) {
-      felMsg.push("Fyll i ditt namn")
-    }
-    if(!adress) {
-      felMsg.push("Fyll i din adress")
-    }
-    if(!postnr || postnr!.length < 6 || postnr!.length > 6) {
-      felMsg.push("Fyll i ditt postnummer (max 6 tecken)")
-    }
-    if(!ort) {
-      felMsg.push("Fyll i din ort")
-    }
-    if(!epost) {
-      felMsg.push("Fyll i din email")
-    }
-    
-    if(felMsg.length > 0) {
-      errorMeddelandeEl!.innerHTML = '<ul class="list-unstyled">' + felMsg.map(msg => `<li class="alert alert-danger">${msg}</li>`).join("") + "</ul>"
-    } else {
-        alert("klart")
-        errorMeddelandeEl!.innerHTML = ""
-      }    
-  })
+  skickaOrder?.addEventListener('submit', (e: Event) =>{
+        e.preventDefault();
+        
+        
+        const firstName = inputFirstNameEl?.value.trim()
+        const lastName = inputLastNameEl?.value.trim()
+        const adress = inputAdressEl?.value.trim()
+        const postnr = inputPostnrEl?.value.trim()
+        const ort = inputOrtEl?.value.trim()
+        const epost = inputEpostEl?.value.trim()
+        
+        let felMsg:string [] = []
+  
+        if(!firstName){
+          felMsg.push("Fyll i ditt Förnamn")
+        }
+        if(!lastName){
+          felMsg.push("Fyll i ditt Efternamn")
+        }
+        if(!adress){
+          felMsg.push("Fyll i din adress")
+        }
+        if(!postnr || postnr!.length < 6 || postnr!.length > 6){
+          felMsg.push("Fyll i ditt postnummer (max 6 tecken)")
+        }
+        if(!ort){
+          felMsg.push("Fyll i din ort")
+        }
+        if(!epost){
+          felMsg.push("Fyll i din email")
+        }
+         
+        if(felMsg.length > 0){
+
+          errorMeddelandeEl!.innerHTML = '<ul class="list-unstyled">' + felMsg.map(msg => `<li class="alert alert-danger">${msg}</li>`).join("") + "</ul>"
+        }else{
+          alert("klart")
+          errorMeddelandeEl!.innerHTML = ""
+        }
+
+        const cart: Product[] = getCart();
+        const totalSum = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        const orderData = {
+          customer_first_name: firstName,
+          customer_last_name: lastName,
+          customer_address: adress,
+          customer_city: ort,        
+          customer_postcode: postnr,
+          customer_email: epost,      
+          order_items: cart.map(item => ({
+            product_id: item.id,
+            qty: item.quantity,
+            item_price: item.price,
+            item_total: item.price * item.quantity
+          })),
+          order_total: totalSum,
+        };
+        
+        fetch("https://www.bortakvall.se/api/v2/users/69/orders", {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(orderData),
+        })
+        .then(response => response.json())
+        .then(data => {
+          console.log('Order skickad:', data);
+          kassaEl.classList.add("hide")
+          orderComp.classList.remove("hide")
+          orderComp.innerHTML = `
+            <h1 class="display-5 m-3" style="color: white;">🍬🍫🍭 Order mottagen! Tack för din beställning. 🍬🍫🍭</h1>
+            <p class="lead col-lg-9 mx-auto" style="color: white;">Vi packar din beställning så fort som möjligt! Inom kort får du ett bekräftelse mejl på din order. Du får även ett mejl så fort vi skickat din order, då kan du snart njuta av ditt godis!</p>
+          `
+          localStorage.removeItem('cart');
+          renderCart();
+        })
+        .catch(error => {
+          console.error('Fel vid beställning:', error);
+          alert("Det uppstod ett fel vid beställningen. Försök igen.");
+        });
+        
+      })
 })
 
 const getCart = (): Product[] => {
