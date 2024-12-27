@@ -77,40 +77,47 @@
 
   </section>
 
-  <section class="col-lg-8 hide kassa">
-
-    <h2  class="text-white text-center">Kassan</h2>
-    <div class="ms-5 mt-3 card card-body">
-      <div class="card card-body">
-        <div id="varukorgKassa"></div>
-        <div id="kassaTotal"></div>
-        <hr>
-        <h3 class="text-center">Kontaktuppgifter</h3>
-        <form id="skickaOrder">
-          <label for="inputNamn" class="form-label">Namn</label>
-          <input type="text" class="form-control" id="inputNamn" placeholder="Namn">
-
-          <label for="inputAdress" class="form-label">Adress</label>
-          <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
-
-          <label for="inputPostnr" class="form-label">Postnummer</label>
-          <input type="number" class="form-control" id="inputPostnr" placeholder="Postnummer">
-
-          <label for="inputOrt" class="form-label">Ort</label>
-          <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
-
-          <label for="inputTel" class="form-label">Telefon</label>
-          <input type="tel" class="form-control" id="inputTel" placeholder="Telefon">
-
-          <label for="inputEpost" class="form-label mt-2">E-post</label>
-          <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
-
-          <button type="submit" id="orderBtn" class="btn btn-primary m-2">Skicka din order</button>
-        </form>
-
-        <div id="errorMeddelande"></div>
+  <section class="container-lg mb-5" style="width: 0 auto;">
+    <div class="kassa hide">
+      <h2  class="text-white text-center">Kassan</h2>
+      <div class="ms-5 mt-3 card card-body">
+        <div class="card card-body">
+          <div id="varukorgKassa"></div>
+          <div id="kassaTotal"></div>
+          <hr>
+          <h3 class="text-center">Kontaktuppgifter</h3>
+          <form id="skickaOrder">
+            <label for="inputFirstName" class="form-label">Förnamn</label>
+            <input type="text" class="form-control" id="inputFirstName" placeholder="Förnamn">
+  
+            <label for="inputLastName" class="form-label">Efternamn</label>
+            <input type="text" class="form-control" id="inputLastName" placeholder="Efternamn">
+  
+            <label for="inputAdress" class="form-label">Adress</label>
+            <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
+  
+            <label for="inputPostnr" class="form-label">Postnummer</label>
+            <input type="number" class="form-control" id="inputPostnr" placeholder="Postnummer">
+  
+            <label for="inputOrt" class="form-label">Ort</label>
+            <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
+  
+            <label for="inputTel" class="form-label">Telefon</label>
+            <input type="tel" class="form-control" id="inputTel" placeholder="Telefon">
+  
+            <label for="inputEpost" class="form-label mt-2">E-post</label>
+            <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
+  
+            <button type="submit" id="orderBtn" class="btn btn-primary m-2">Skicka din order</button>
+          </form>
+  
+          <div id="errorMeddelande"></div>
+        </div>
       </div>
+
     </div>
+
+    <div id="orderComp" class="text-center hide"></div>
   </section>
 
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>

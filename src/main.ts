@@ -146,7 +146,8 @@ kassaBtn.addEventListener("click", () => {
   
   
   const skickaOrder = document.querySelector<HTMLFormElement>("#skickaOrder");
-  const inputNamnEl = document.querySelector<HTMLInputElement>("#inputNamn");
+  const inputFirstNameEl = document.querySelector<HTMLInputElement>("#inputFirstName");
+  const inputLastNameEl = document.querySelector<HTMLInputElement>("#inputLastName");
   const inputAdressEl = document.querySelector<HTMLInputElement>("#inputAddress");
   const inputPostnrEl = document.querySelector<HTMLInputElement>("#inputPostnr");
   const inputOrtEl = document.querySelector<HTMLInputElement>("#inputOrt");
@@ -162,7 +163,8 @@ kassaBtn.addEventListener("click", () => {
         e.preventDefault();
         
         
-        const name = inputNamnEl?.value.trim()
+        const firstName = inputFirstNameEl?.value.trim()
+        const lastName = inputFirstNameEl?.value.trim()
         const adress = inputAdressEl?.value.trim()
         const postnr = inputPostnrEl?.value.trim()
         const ort = inputOrtEl?.value.trim()
@@ -170,8 +172,11 @@ kassaBtn.addEventListener("click", () => {
         
         let felMsg:string [] = []
   
-        if(!name){
-          felMsg.push("Fyll i ditt namn")
+        if(!firstName){
+          felMsg.push("Fyll i ditt Förnamn")
+        }
+        if(!lastName){
+          felMsg.push("Fyll i ditt Efternamn")
         }
         if(!adress){
           felMsg.push("Fyll i din adress")
@@ -193,7 +198,50 @@ kassaBtn.addEventListener("click", () => {
           alert("klart")
           errorMeddelandeEl!.innerHTML = ""
         }
-          
+
+        const cart: Product[] = getCart();
+        const totalSum = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        const orderData = {
+          customer_first_name: firstName,
+          customer_last_name: lastName,
+          customer_address: adress,
+          customer_city: ort,        
+          customer_postcode: postnr,
+          customer_email: epost,      
+          order_items: cart.map(item => ({
+            product_id: item.id,
+            qty: item.quantity,
+            item_price: item.price,
+            item_total: item.price * item.quantity
+          })),
+          order_total: totalSum,
+        };
+        
+        fetch("https://www.bortakvall.se/api/v2/users/69/orders", {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(orderData),
+        })
+        .then(response => response.json())
+        .then(data => {
+          console.log('Order skickad:', data);
+          const orderComp = document.querySelector("#orderComp") as HTMLDivElement;
+          kassaEl.classList.add("hide")
+          orderComp.classList.remove("hide")
+          orderComp.innerHTML = `
+            <h1 class="display-5 m-3" style="color: white;">🍬🍫🍭 Order mottagen! Tack för din beställning. 🍬🍫🍭</h1>
+            <p class="lead col-lg-9 mx-auto" style="color: white;">Vi packar din beställning så fort som möjligt! Inom kort får du ett bekräftelse mejl på din order. Du får även ett mejl så fort vi skickat din order, då kan du snart njuta av ditt godis!</p>
+          `
+          localStorage.removeItem('cart');
+          renderCart();
+        })
+        .catch(error => {
+          console.error('Fel vid beställning:', error);
+          alert("Det uppstod ett fel vid beställningen. Försök igen.");
+        });
+        
       })
 })
 const getCart = (): Product[] => {
