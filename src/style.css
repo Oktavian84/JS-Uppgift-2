@@ -4,8 +4,8 @@ body {
 
 .candycounter {
     font-family: 'Henny Penny', sans-serif;
-    color: pink;
-    text-shadow: 0 0 20px blue, 0 0 40px blue;
+    color: white;
+    text-shadow: 0 0 20px orange, 0 0 40px orange;
 }
 
 .hide {
@@ -30,9 +30,9 @@ body {
 .card1 {
     width: 18rem;
     height: 30rem;
-    border: 10px double purple;
+    border: 5px double white;
     border-radius: 30px;
-    box-shadow: 0 0 7px plum, 0 0 14px plum;
+    box-shadow: 0 0 10px plum, 0 0 20px plum;
 }
 
 .price {
@@ -84,15 +84,16 @@ body {
 }
 
 .productLargeImg {
-    border: 3px double black;
-    border-radius: 10px;
-    box-shadow: 0 0 20px plum, 0 0 40px plum;
+    border: 8px double orange;
+    border-radius: 20px;
+    box-shadow: 0 0 20px plum, 0 0 40px plum;   
 }
 
 .candyPrice {
     font-family: 'Henny Penny', sans-serif;
     color:red;
     text-shadow: 0 0 3px white, 0 0 6px white;
+    word-spacing: 3px;
 }
 
 .candyStatus {
