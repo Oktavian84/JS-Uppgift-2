@@ -225,12 +225,14 @@ kassaBtn.addEventListener("click", () => {
         })
         .then(response => response.json())
         .then(data => {
+          const orderNumber = data?.data?.id;
           console.log('Order skickad:', data);
           kassaEl.classList.add("hide")
           orderComp.classList.remove("hide")
           orderComp.innerHTML = `
             <h1 class="display-5 m-3" style="color: white;">🍬🍫🍭 Order mottagen! Tack för din beställning. 🍬🍫🍭</h1>
             <p class="lead col-lg-9 mx-auto" style="color: white;">Vi packar din beställning så fort som möjligt! Inom kort får du ett bekräftelse mejl på din order. Du får även ett mejl så fort vi skickat din order, då kan du snart njuta av ditt godis!</p>
+            <h1 class="display-6" style="color: white;">Ditt ordernummer är: ${orderNumber}! </h1>
           `
           localStorage.removeItem('cart');
           renderCart();
