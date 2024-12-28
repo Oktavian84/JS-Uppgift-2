@@ -107,6 +107,6 @@ body {
 .candyStatus {
     font-family: 'Spicy Rice', sans-serif;
     color: red;
-    text-shadow: 0 0 2px black, 0 0 4px black;
+    text-shadow: 0 0 2px white, 0 0 4px white;
     word-spacing: 8px;
 }
