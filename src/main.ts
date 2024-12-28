@@ -122,7 +122,7 @@ kassaBtn.addEventListener("click", () => {
     cart.forEach(item => {
       totalSum += item.price * item.quantity;
       korg.innerHTML += `
-        <div class="d-flex justify-content-between w-50 float-start p-4">
+        <div class="col-lg-3 col-12 p-4 border">
           <img src="https://www.bortakvall.se/${item.images.thumbnail}" alt="Product image" class="w-25 m-2 product-img">
           <div class="d-flex flex-column justify-content-between">
             <p>${item.name}</p>
@@ -194,55 +194,56 @@ kassaBtn.addEventListener("click", () => {
 
           errorMeddelandeEl!.innerHTML = '<ul class="list-unstyled">' + felMsg.map(msg => `<li class="alert alert-danger">${msg}</li>`).join("") + "</ul>"
         }else{
-          alert("klart")
-          errorMeddelandeEl!.innerHTML = ""
-        }
+          
+          
 
-        const cart: Product[] = getCart();
-        const totalSum = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-        const orderData = {
-          customer_first_name: firstName,
-          customer_last_name: lastName,
-          customer_address: adress,
-          customer_city: ort,        
-          customer_postcode: postnr,
-          customer_email: epost,      
-          order_items: cart.map(item => ({
-            product_id: item.id,
-            qty: item.quantity,
-            item_price: item.price,
-            item_total: item.price * item.quantity
-          })),
-          order_total: totalSum,
-        };
-        
-        fetch("https://www.bortakvall.se/api/v2/users/69/orders", {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(orderData),
-        })
-        .then(response => response.json())
-        .then(data => {
-          const orderNumber = data?.data?.id;
-          console.log('Order skickad:', data);
-          kassaEl.classList.add("hide")
-          orderComp.classList.remove("hide")
-          orderComp.innerHTML = `
-            <h1 class="display-5 m-3" style="color: white;">🍬🍫🍭 Order mottagen! Tack för din beställning. 🍬🍫🍭</h1>
-            <p class="lead col-lg-9 mx-auto" style="color: white;">Vi packar din beställning så fort som möjligt! Inom kort får du ett bekräftelse mejl på din order. Du får även ett mejl så fort vi skickat din order, då kan du snart njuta av ditt godis!</p>
-            <h1 class="display-6" style="color: white;">Ditt ordernummer är: ${orderNumber}! </h1>
-          `
-          localStorage.removeItem('cart');
-          renderCart();
-        })
-        .catch(error => {
-          console.error('Fel vid beställning:', error);
-          alert("Det uppstod ett fel vid beställningen. Försök igen.");
-        });
+          const cart: Product[] = getCart();
+          const totalSum = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+          const orderData = {
+            customer_first_name: firstName,
+            customer_last_name: lastName,
+            customer_address: adress,
+            customer_city: ort,        
+            customer_postcode: postnr,
+            customer_email: epost,      
+            order_items: cart.map(item => ({
+              product_id: item.id,
+              qty: item.quantity,
+              item_price: item.price,
+              item_total: item.price * item.quantity
+            })),
+            order_total: totalSum,
+          };
+          
+          fetch("https://www.bortakvall.se/api/v2/users/69/orders", {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(orderData),
+          })
+          .then(response => response.json())
+          .then(data => {
+            const orderNumber = data?.data?.id;
+            console.log('Order skickad:', data);
+            kassaEl.classList.add("hide")
+            orderComp.classList.remove("hide")
+            orderComp.innerHTML = `
+              <h1 class="display-5 m-3" style="color: white;">🍬🍫🍭 Order mottagen! Tack för din beställning. 🍬🍫🍭</h1>
+              <p class="lead col-lg-9 mx-auto" style="color: white;">Vi packar din beställning så fort som möjligt! Inom kort får du ett bekräftelse mejl på din order. Du får även ett mejl så fort vi skickat din order, då kan du snart njuta av ditt godis!</p>
+              <h1 class="display-6" style="color: white;">Ditt ordernummer är: ${orderNumber}! </h1>
+            `
+            localStorage.removeItem('cart');
+            renderCart();
+          })
+          .catch(error => {
+            console.error('Fel vid beställning:', error);
+            alert("Det uppstod ett fel vid beställningen. Försök igen.");
+          });
+        }
         
       })
+
 })
 
 const getCart = (): Product[] => {
