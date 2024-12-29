@@ -44,6 +44,10 @@ body {
     /* text-shadow: 0 0 1px white, 0 0 2px white; */
 }
 
+.displayStatus {
+    color: red;
+}
+
 .candy {
     color: pink;
     font-family: 'Mystery Quest', sans-serif;
@@ -81,13 +85,15 @@ body {
 
 .info {
     background: linear-gradient(120deg,orange, rgb(247, 69, 247), rgb(39, 125, 255), rgb(24, 224, 24), orange, rgb(9, 103, 255));
+    width: 70vw !important;
 }
 
 .candyTitle {
     font-family: 'Monoton', sans-serif;
+    font-size: 1.2rem;
     color: whitesmoke;
     text-shadow: 0 0 10px black, 0 0 20px black;
-    word-spacing: 20px;
+    word-spacing: 15px;
 }
 
 .productLargeImg {
@@ -109,4 +115,23 @@ body {
     color: red;
     text-shadow: 0 0 2px white, 0 0 4px white;
     word-spacing: 8px;
+}
+
+@media all and (min-width: 560px) {
+
+}
+
+@media all and (min-width: 800px) {
+    
+}
+
+@media all and (min-width: 1000px) {
+    .info {
+        width: 50vw !important;
+    }
+
+    .candyTitle {
+        font-size: 2.5rem;
+        word-spacing: 20px;
+    }
 }
