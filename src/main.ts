@@ -28,6 +28,18 @@ const orderComp = document.querySelector("#orderComp") as HTMLDivElement;
 const renderProducts = async () => {
   try {
     const products: Product[] = await getProducts();
+    const cart: Product[] = getCart();
+    console.log(cart);
+
+   products.map((product) => {
+     const candyInCart = cart.find((candy) => candy.id === product.id);
+      if (product.stock_quantity === candyInCart?.quantity) {
+        product.stock_status = "outofstock";
+        console.log("product found", product)
+        return product;
+      }
+    });
+   
     const inStockCount = products.filter((product) => product.stock_status !== "outofstock").length;
     products.sort((a, b) => a.name.localeCompare(b.name));
     itemCounter.innerHTML = `
@@ -44,11 +56,11 @@ const renderProducts = async () => {
         const btnText = outOfStock ? "Slut" : "Köp";
 
         const stockStatus = outOfStock 
-        ? `<span class="displayStatus">${product.stock_status}</span>` 
-        : `<span>${product.stock_status}</span>`;
+        ? `<span class="displayOutofStock">${product.stock_status}</span>` 
+        : `<span class="displayInStock">${product.stock_status}</span>`;
 
         return `
-        <div class="card1 col-8 m-3 mt-5 p-3 border-opacity-50 bg-black text-white">
+        <div class="card1 col-8 m-3 mt-3 p-3 border-opacity-50 bg-black text-white">
           <img src="https://www.bortakvall.se/${product.images.thumbnail}" class="card-img-top product-img border-opacity-50" alt="Bild på ${product.name}">
           <div class="card-body mt-3 candyName">
             <h5 class="text-center candy">${product.name}</h5>
@@ -79,13 +91,15 @@ const renderProducts = async () => {
         productsInfo.innerHTML = `
           <div class="canvas">
             <h1 class="candyTitle text-center">${products.name}</h1>
-            <img src="https://www.bortakvall.se/${products.images.thumbnail}" class="card-img-top productLargeImg border-opacity-75 m-3 w-50" alt="Bild på ${products.name}">
+            <div class="largeImgDiv">
+              <img src="https://www.bortakvall.se/${products.images.thumbnail}" class="productLargeImg" alt="Bild på ${products.name}">
+            </div>
             <div class="canvasProduktInfo">
               <p class="candyPrice">Pris: ${products.price}kr/st</p>
               <p class="candyPrice">Status: ${stockQuantity} ${stockStatus}</p>
             </div>
-            <div class="text-center fs-4 p-3 candyStatus">
-              <p class="card-title">${products.description}</p>
+            <div class="text-center p-3 candyStatus">
+              <p>${products.description}</p>
             </div>
           </div>`;
       });
@@ -292,26 +306,24 @@ const addToCart = (productId: number) => {
           btnDisabled.classList.add("disabled");
           btnDisabled.innerText = "Slut";
         }
+
       } else {
+        cart.push({ ...product, quantity: 1 });
         const existingCandy = cart.find((item) => item.id === product.id);
-        if (!existingCandy) {
-          cart.push({ ...product, quantity: 1 });
-        }
         if (existingCandy!.quantity === product.stock_quantity) {
           btnDisabled.disabled = true;
           btnDisabled.classList.add("disabled");
           btnDisabled.innerText = "Slut";
-          return;
         }
       }
       updateCart(cart);
       renderCart();
 
-      if (collapseBtn && collapseExample) {
-        collapseExample.classList.add("show");
-        collapseBtn.setAttribute("aria-expanded", "true");
-        collapseBtn.classList.remove("collapsed");
-      }
+      // if (collapseBtn && collapseExample) {
+      //   collapseExample.classList.add("show");
+      //   collapseBtn.setAttribute("aria-expanded", "true");
+      //   collapseBtn.classList.remove("collapsed");
+      // }
     }
   });
 };

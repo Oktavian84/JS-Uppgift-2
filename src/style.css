@@ -1,24 +1,33 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     background-color: black;
+    height: 90vh;
+}
+
+.navbar {
+    padding: 0;
+}
+
+.logga {
+    width: 17rem;
+    margin-left: 0.2em;
+}
+
+.loggabild {
+    width: 17rem;
+}
+
+.btn-xl {
+    font-size: 1.8em;
 }
 
 .candycounter {
     font-family: 'Bungee Spice', sans-serif;
-    color: white;
     text-shadow: 0 0 1px white, 0 0 2px white;
-}
-
-.hide {
-    display: none;
-}
-
-.navbar {
-    padding: 0px;
-
-}
-
-.btn-xl {
-    font-size: 2em;
+    font-size: 1.5rem;
 }
 
 .product-img {
@@ -41,11 +50,16 @@ body {
     color: orange;
     font-family: 'Spicy Rice', sans-serif;
     font-size: 1em;
-    /* text-shadow: 0 0 1px white, 0 0 2px white; */
 }
 
-.displayStatus {
+.displayOutofStock {
     color: red;
+    margin-left: 5px;
+}
+
+.displayInStock {
+    color: limegreen;
+    margin-left: 5px;
 }
 
 .candy {
@@ -85,29 +99,47 @@ body {
 
 .info {
     background: linear-gradient(120deg,orange, rgb(247, 69, 247), rgb(39, 125, 255), rgb(24, 224, 24), orange, rgb(9, 103, 255));
-    width: 70vw !important;
+    width: 80vw !important;
 }
 
 .candyTitle {
     font-family: 'Monoton', sans-serif;
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     color: whitesmoke;
     text-shadow: 0 0 10px black, 0 0 20px black;
     word-spacing: 15px;
 }
 
+.largeImgDiv {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .productLargeImg {
-    border: 6px double purple;
+    border: 3px double purple;
     border-radius: 20px;
-    box-shadow: 0 0 10px plum, 0 0 20px plum;   
+    box-shadow: 0 0 10px plum, 0 0 20px plum;
+    width: 90%;
+    height: 90%;
+    object-fit: cover;
+    margin-top: 1.1em;
+}
+
+.canvasProduktInfo {
+    margin-top: 1.5em;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 30px;
+    font-size: 1.4rem;
 }
 
 .candyPrice {
     font-family: 'Mystery Quest', sans-serif;
-    color:pink;
+    color:orange;
     text-shadow: 0 0 3px black, 0 0 6px black;
     word-spacing: 1px;
-    font-size: 2rem;
 }
 
 .candyStatus {
@@ -115,23 +147,271 @@ body {
     color: red;
     text-shadow: 0 0 2px white, 0 0 4px white;
     word-spacing: 8px;
+    font-size: 1.3rem;
 }
 
+.footer{
+    margin-top: 5em;
+    padding: 2em;
+    border: 2px solid white;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.logga2 {
+    width: 18rem;
+}
+
+.footerSociala {
+    color: white;
+    font-family: 'Spicy Rice', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footerSocialaInfo {
+    font-size: 1.5rem;
+}
+
+.footerSocialaIcon {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    font-size: 1.5em;
+}
+
+.fa-instagram {
+    color: orange;
+}
+
+.fa-x-twitter {
+    color: white;
+}
+
+.fa-facebook {
+    color: rgb(47, 141, 209);
+}
+
+.footerKontakt {
+    color: white;
+    font-family: 'Spicy Rice', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footerKontaktInfo {
+    font-size: 1.5rem;
+}
+
+.footerKontaktInfo2 {
+    color: white;
+    font-family: 'Spicy Rice', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.footerKontaktInfo3 {
+    font-size: 1.5rem;
+}
+
+.hide {
+    display: none;
+}
+
+
 @media all and (min-width: 560px) {
+    .logga {
+        width: 19rem;
+    }
+
+    .loggabild {
+        width: 19rem;
+    }
+
+    .btn-xl {
+        font-size: 2.2em;
+    }
+
+    .info {
+        width: 70vw !important;
+    }
+
+    .candycounter {
+        font-size: 1.8rem;
+    }
+
+    .candyTitle {
+        font-size: 1.9rem;
+    }
+
+    .productLargeImg {
+        width: 80%;
+        height: 80%;
+    }
+
+    .canvasProduktInfo {
+        font-size: 1.6rem;
+    }
+
+    .logga2 {
+        width: 24rem;
+    }
+
+    .footerSocialaInfo {
+        font-size: 1.8rem;
+    }
+    
+    .footerSocialaIcon {
+        font-size: 1.8em;
+    }
+    
+    .footerKontaktInfo {
+        font-size: 1.8rem;
+    }
+
+    .footerKontaktInfo3 {
+        font-size: 1.8rem;
+    }
 
 }
 
 @media all and (min-width: 800px) {
+    .logga {
+        width: 23rem;
+    }
     
+    .loggabild {
+        width: 23rem;
+    }
+
+    .btn-xl {
+        font-size: 2.5em;
+    }
+
+    .candycounter {
+        font-size: 2.2rem;
+    }
+
+    .info {
+        width: 60vw !important;
+    }
+   
+    .candyTitle {
+        font-size: 2.2rem;
+    }
+
+    .productLargeImg {
+        width: 70%;
+        height: 70%;
+    }
+
+    .canvasProduktInfo {
+        font-size: 1.7rem;
+    }
+
+    .candyStatus {
+        font-size: 1.4rem;
+    }
+
+    .footer {
+        padding: 1em;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .logga2 {
+        width: 12rem;
+    }
+
+    .footerSocialaInfo {
+        font-size: 1.3rem;
+    }
+    
+    .footerSocialaIcon {
+        font-size: 1.3em;
+    }
+    
+    .footerKontaktInfo {
+        font-size: 1.3rem;
+    }
+
+    .footerKontaktInfo3 {
+        font-size: 1.3rem;
+    }
+
+
 }
 
 @media all and (min-width: 1000px) {
+    .logga {
+        width: 26rem;
+    }
+    
+    .loggabild {
+        width: 26rem;
+    }
+
     .info {
         width: 50vw !important;
     }
 
     .candyTitle {
-        font-size: 2.5rem;
+        font-size: 2.4rem;
         word-spacing: 20px;
     }
+
+    .btn-xl {
+        font-size: 2.8em;
+    }
+
+    .candycounter {
+        font-size: 2.6rem;
+    }
+
+    .productLargeImg {
+        width: 65%;
+        height: 65%;
+    }
+
+    .canvasProduktInfo {
+        font-size: 1.8rem;
+    }
+
+    .candyStatus {
+        font-size: 1.5rem;
+    }
+
+    .footer{
+        gap: 80px;
+    }
+
+    .logga2 {
+        width: 22rem;
+    }
+
+    .footerSocialaInfo {
+        font-size: 1.5rem;
+    }
+    
+    .footerSocialaIcon {
+        font-size: 1.3em;
+    }
+    
+    .footerKontaktInfo {
+        font-size: 1.5rem;
+    }
+
+    .footerKontaktInfo3 {
+        font-size: 1.5rem;
+    }
+
 }
