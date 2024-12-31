@@ -150,8 +150,218 @@ body {
     font-size: 1.3rem;
 }
 
+.kundkorgDiv {
+    background-color: black;
+    padding: 0.1em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    border: 0.5px solid orange;
+    border-radius: 5px;
+    box-shadow: 0 0 10px orangered, 0 0 20px orangered;
+    padding-top: 0.5em;
+    padding: 0.2em;
+}
+
+.varukorgmeddelande {
+    margin-top: 2em;
+}
+
+.kassaProdukt {
+    background-color: black;
+    border: 0.5px solid pink;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    width: 420px;
+    height: 150px;
+    padding: 0.5em;
+}
+
+.produktKassaImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 2px solid plum;
+    border-radius: 15px;
+    box-shadow: 0 0 7px pink, 0 0 14px pink;
+}
+
+.produktKassaInfo {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    text-align: center;
+    font-size: 0.899rem;
+    margin-top: 1.5rem;
+    margin-left: 1rem;
+}
+
+.produktKassa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 0.8rem;
+    color: orange;
+    font-family: 'Spicy Rice', sans-serif;
+}
+
+.produktKassaNamn {
+    margin-bottom: 0;
+    color: pink;
+    font-family: 'Mystery Quest', sans-serif;
+    text-shadow: 0 0 0.8px red, 0 0 1.6px red;
+}
+
+.produktKassaAntal {
+    border: 0.5px solid pink;
+    box-shadow: 0 0 2px red, 0 0 4px red;
+    border-radius: 5px;
+    width: 40px;
+    height: 20px;
+    text-align: center;
+}
+
+.produktKassaDelete {
+    display: flex;
+    justify-content:first baseline;
+    align-items:first baseline;
+}
+
+.varukorgTotalaSumman {
+    color: limegreen;
+    font-family: 'Spicy Rice', sans-serif;
+    font-size: 1.5rem;
+    text-shadow: 0 0 0.8px red, 0 0 1.6px red;
+    display: flex;
+    justify-content: center;
+    text-decoration: underline;
+}
+
+#varukorgKassa {
+    color: pink;
+    font-family: 'Mystery Quest', sans-serif;
+    font-size: 1.5rem;
+    text-shadow: 0 0 0.8px red, 0 0 1.6px red;
+    text-align: center;
+    margin-top: 1em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.varukorgKnapp {
+    border: 2px solid red;
+    box-shadow: 0 0 8px red, 0 0 16px red;
+    width: 80px;
+    font-family: 'Mystery Quest', sans-serif;
+    margin-bottom: 0.8em;
+    width: 200px;
+}
+
+.kassaDiv {
+    background-color: black;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.varukorgmeddelande {
+    color: pink;
+    font-family: 'Mystery Quest', sans-serif;
+    font-size: 1.5rem;
+    text-shadow: 0 0 0.8px red, 0 0 1.6px red;
+    text-align: center;
+}
+
+.kassaDiv {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.kassa {
+    background-color: black;
+    margin:2em;
+    
+}
+
+.kassaTitel {
+    color: orange;
+    font-family: 'Monoton', sans-serif;
+    font-size: 2.5rem;
+    text-shadow: 0 0 10px red, 0 0 20px red;
+    text-align: center;
+}
+
+.konatktInfo {
+    font-family: 'Monoton', sans-serif;
+    font-size: 1.9rem;
+    color: whitesmoke;
+    text-shadow: 0 0 4px plum, 0 0 8px plum;
+    text-align: center;
+    margin-top: 1.2em;
+}
+
+.formular {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+.inputForm {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-label {
+    font-family: 'Mystery Quest', sans-serif;
+    color:orange;
+    text-shadow: 0 0 3px black, 0 0 6px black;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.form-control {
+    width:360px;
+    border: 3px solid plum;
+    border-radius: 15px;
+    box-shadow: 0 0 7px pink, 0 0 14px pink;
+}
+
+.inputBtn {
+    margin-top: 1em;
+}
+
+.inputBtn1 {
+    width: 300px;
+    height: 60px;
+    border: 2px solid plum;
+    border-radius: 20px;
+    box-shadow: 0 0 7px pink, 0 0 14px pink;
+    font-family: 'Mystery Quest', sans-serif;
+    font-size: 1.4rem;
+}
+
+.error {
+    font-family: 'Spicy Rice', sans-serif;
+    color: red;
+    text-shadow: 0 0 1px green, 0 0 2px green;
+    font-size: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
 .footer{
-    margin-top: 5em;
+    margin-top: 3em;
     padding: 2em;
     border: 2px solid white;
     border-radius: 20px;
@@ -281,7 +491,7 @@ body {
 
 }
 
-@media all and (min-width: 800px) {
+@media all and (min-width: 860px) {
     .logga {
         width: 23rem;
     }
@@ -317,6 +527,25 @@ body {
 
     .candyStatus {
         font-size: 1.4rem;
+    }
+
+    .kassaTitel {
+        font-size: 2.7rem;
+    }
+
+    .konatktInfo {
+        font-size: 2.4rem;
+    }
+
+    .form-control {
+        width:400px;
+    }
+
+    #varukorgKassa {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
     }
 
     .footer {
@@ -388,6 +617,18 @@ body {
 
     .candyStatus {
         font-size: 1.5rem;
+    }
+
+    .kassaTitel {
+        font-size: 3rem;
+    }
+
+    .konatktInfo {
+        font-size: 2.7rem;
+    }
+
+    .form-control {
+        width:460px;
     }
 
     .footer{

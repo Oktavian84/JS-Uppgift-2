@@ -18,7 +18,6 @@ const kassaBtn = document.querySelector("#kassaBtn") as HTMLButtonElement;
 const kundkorgEl = document.querySelector("#kundkorg") as HTMLDivElement;
 const kassaEl = document.querySelector(".kassa") as HTMLDivElement;
 const korg = document.querySelector("#varukorgKassa") as HTMLDivElement;
-const totalsumman = document.querySelector("#kassaTotal") as HTMLDivElement;
 const total = document.querySelector("#total") as HTMLDivElement;
 const btnkassa = document.querySelector("#orderBtn") as HTMLButtonElement;
 const collapseBtn = document.querySelector("#collapseBtn") as HTMLButtonElement;
@@ -26,7 +25,9 @@ const collapseExample = document.querySelector("#collapseExample") as HTMLElemen
 const orderComp = document.querySelector("#orderComp") as HTMLDivElement;
 
 const renderProducts = async () => {
+  
   try {
+    
     const products: Product[] = await getProducts();
     const cart: Product[] = getCart();
     console.log(cart);
@@ -127,41 +128,43 @@ kassaBtn.addEventListener("click", () => {
   cards.classList.add("hide");
   itemCounter.classList.add("hide");
 
+  const totalsumman = document.querySelector("#kassaTotal") as HTMLDivElement;
+
   const renderkassa = () => {
     const cart: Product[] = getCart();
     korg.innerHTML = "";
     let totalSum = 0;
 
     if (cart.length === 0) {
+      const totalsumman = document.querySelector("#totalasumman") as HTMLDivElement;
       total.classList.add("hide");
-      korg.innerHTML = `<p class="p-1">Din varukorg är tom.</p>`;
+      totalsumman.innerHTML = "";
+      korg.innerHTML = `<p>Din varukorg är tom.</p>`;
       btnkassa.disabled = true;
     }
 
     cart.forEach((item) => {
       totalSum += item.price * item.quantity;
       korg.innerHTML += `
-        <div class="col-lg-3 col-12 p-4 border">
-          <img src="https://www.bortakvall.se/${
-            item.images.thumbnail
-          }" alt="Product image" class="w-25 m-2 product-img">
-          <div class="d-flex flex-column justify-content-between">
-            <p>${item.name}</p>
-            <p class="m-2 rounded-3 border border-black d-flex justify-content-center">${
-              item.quantity
-            }</p>
+        <div class="kassaProdukt">
+          <div class="kassaImgDiv">
+            <img src="https://www.bortakvall.se/${item.images.thumbnail}" alt="${item.name}" class="produktKassaImg">
+          </div>
+          <div class="produktKassaInfo">
+            <p class="produktKassaNamn">${item.name}</p>
+          <div class="produktKassa">
+            <p class="produktKassaAntal">${item.quantity}</p>
+            <p class="produktKassaSumma">Pris: ${item.price * item.quantity} kr</p>
+          </div>
           </div>
           <div class="d-flex flex-column justify-content-between">
-            <button class="btn btn-sm float-end delete-btn" aria-label="Delete" data-id="${
-              item.id
-            }">🗑️</button>
-            <p class="p-2">Pris: ${item.price * item.quantity} kr</p>
+            <button class="btn btn-sm float-end delete-btn" aria-label="Delete" data-id="${item.id}">🗑️</button>
           </div>
         </div>
-        `;
+      `;
     });
 
-    totalsumman.innerHTML = `<h5 class="text-end">Totala summan: ${totalSum} kr</h5>`;
+    totalsumman.innerHTML = `<h5 class="varukorgTotalaSumman">Totala summan: ${totalSum} kr</h5>`;
 
     if (korg) {
       korg.addEventListener("click", (e) => {
@@ -210,7 +213,7 @@ kassaBtn.addEventListener("click", () => {
       felMsg.push("Fyll i din adress");
     }
     if (!postnr || postnr.length !== 5) {
-      felMsg.push("Fyll i ditt postnummer (max 5 tecken)");
+      felMsg.push("Fyll i ditt postnummer (5 siffror behövs)");
     }
     if (!ort) {
       felMsg.push("Fyll i din ort");
@@ -220,17 +223,13 @@ kassaBtn.addEventListener("click", () => {
     }
     if (felMsg.length > 0) {
       errorMeddelandeEl!.innerHTML =
-        '<ul class="list-unstyled">' +
-        felMsg
-          .map((msg) => `<li class="alert alert-danger">${msg}</li>`)
+        '<div class="error">' + felMsg
+          .map((msg) => `<p>${msg}</=>`)
           .join("") +
-        "</ul>";
+        "</div>";
     } else {
       const cart: Product[] = getCart();
-      const totalSum = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
-      );
+      const totalSum = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
       const orderData: orderData = {
         customer_first_name: firstName,
         customer_last_name: lastName,
@@ -257,7 +256,6 @@ kassaBtn.addEventListener("click", () => {
         .then((response) => response.json())
         .then((data) => {
           const orderNumber = data?.data?.id;
-          console.log("Order skickad:", data);
           kassaEl.classList.add("hide");
           orderComp.classList.remove("hide");
           orderComp.innerHTML = `
@@ -272,7 +270,7 @@ kassaBtn.addEventListener("click", () => {
           console.error("Fel vid beställning:", error);
           alert("Det uppstod ett fel vid beställningen. Försök igen.");
         });
-    }
+      }
   });
 });
 
@@ -294,9 +292,7 @@ const addToCart = (productId: number) => {
 
     if (product) {
       const existingProduct = cart.find((item) => item.id === product.id);
-      const btnDisabled = document.querySelector(
-        `[data-id="${product.id}"]`
-      ) as HTMLButtonElement;
+      const btnDisabled = document.querySelector(`[data-id="${product.id}"]`) as HTMLButtonElement;
 
       if (existingProduct) {
         existingProduct.quantity += 1;
@@ -340,34 +336,31 @@ const renderCart = () => {
     const total = document.querySelector("#total") as HTMLDivElement;
     total.classList.add("hide");
     totalsumman.innerHTML = "";
-    korg.innerHTML = `<p class="p-1">Din varukorg är tom.</p>`;
+    korg.innerHTML = `<p class="varukorgmeddelande">Din varukorg är tom.</p>`;
     return;
   }
   cart.forEach((item) => {
     totalSum += item.price * item.quantity;
     korg.innerHTML += `
-      <div class="d-flex justify-content-between">
-        <img src="https://www.bortakvall.se/${
-          item.images.thumbnail
-        }" alt="Product image" class="w-25 m-2 product-img">
-        <div class="d-flex flex-column justify-content-between">
-          <p>${item.name}</p>
-          <p class="m-2 rounded-3 border border-black d-flex justify-content-center">${
-            item.quantity
-          }</p>
+      <div class="kassaProdukt">
+        <div class="kassaImgDiv">
+          <img src="https://www.bortakvall.se/${item.images.thumbnail}" alt="${item.name}" class="produktKassaImg">
         </div>
-        <div class="d-flex flex-column justify-content-between">
-          <button class="btn btn-sm float-end delete-btn" aria-label="Delete" data-id-delete="${
-            item.id
-          }">🗑️</button>
-          <p class="p-2">Pris: ${item.price * item.quantity} kr</p>
+        <div class="produktKassaInfo">
+          <p class="produktKassaNamn">${item.name}</p>
+          <div class="produktKassa">
+            <p class="produktKassaAntal">${item.quantity}</p>
+            <p class="produktKassaSumma">Pris: ${item.price * item.quantity} kr</p>
+          </div>
+        </div>
+        <div class="produktKassaDelete">
+          <button class="btn btn-sm float-end delete-btn" aria-label="Delete" data-id-delete="${item.id}">🗑️</button>
         </div>
       </div>
-      <hr>
       `;
   });
 
-  totalsumman.innerHTML = `<h5 class="text-end">Totala summan: ${totalSum} kr</h5>`;
+  totalsumman.innerHTML = `<h5 class="varukorgTotalaSumman">Totala summan: ${totalSum} kr</h5>`;
 
   if (korg) {
     korg.addEventListener("click", (e) => {

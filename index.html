@@ -28,11 +28,11 @@
 
     <div class="d-flex justify-content-end z-3 position-absolute end-0">
       <div class="collapse" id="collapseExample">
-        <div class="card card-body" id="kundkorg">
+        <div class="kundkorgDiv" id="kundkorg">
           <div id="korg"></div>
           <div id="totalasumman"></div>
           <div id="total"></div>
-          <button class="btn btn-primary" id="kassaBtn">Till Kassan</button>
+          <button class="btn btn-danger btn-lg varukorgKnapp" id="kassaBtn">Till Kassan</button>
         </div>
       </div>
     </div>
@@ -54,46 +54,62 @@
     </div>
   </section>
 
-  <section id="kassa" class="container-lg">
+  <section id="kassa" class="kassaDiv">
     <div class="kassa hide">
-      <h1  class="text-white text-center display-1">Kassan</h1>
-      <div class="ms-5 mt-3 card card-body">
-        <div class="card card-body">
-          <div id="varukorgKassa" class="row"></div>
-            <div id="kassaTotal"></div>
-              <h3 class="text-center">Kontaktuppgifter</h3>
-              <form id="skickaOrder">
-                <label for="inputFirstName" class="form-label">Förnamn</label>
-                <input type="text" class="form-control" id="inputFirstName" placeholder="Förnamn">
-      
-                <label for="inputLastName" class="form-label">Efternamn</label>
-                <input type="text" class="form-control" id="inputLastName" placeholder="Efternamn">
-      
-                <label for="inputAddress" class="form-label">Adress</label>
-                <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
-      
-                <label for="inputPostnr" class="form-label">Postnummer</label>
-                <input type="text" class="form-control" id="inputPostnr" placeholder="Postnummer">
-      
-                <label for="inputOrt" class="form-label">Ort</label>
-                <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
-      
-                <label for="inputTel" class="form-label">Telefon</label>
-                <input type="tel" class="form-control" id="inputTel" placeholder="Telefon">
-      
-                <label for="inputEpost" class="form-label mt-2">E-post</label>
-                <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
-      
-                <button type="submit" id="orderBtn" class="btn btn-primary m-2">Skicka din order</button>
-              </form>
-          <div id="errorMeddelande"></div>
+      <h1  class="kassaTitel">Kassan</h1>
+      <div class="kassaDiv">
+        <div id="varukorgKassa"></div>
+        <div id="kassaTotal"></div>
+        <h3 class="konatktInfo">Kontaktuppgifter</h3>
+        <div>
+          <form id="skickaOrder" class="formular">  
+            <div class="inputForm">
+              <label for="inputFirstName" class="form-label">Förnamn</label>  
+              <input type="text" class="form-control" id="inputFirstName" placeholder="Förnamn">
+            </div>
+        
+            <div class="inputForm">
+              <label for="inputLastName" class="form-label">Efternamn</label>
+              <input type="text" class="form-control" id="inputLastName" placeholder="Efternamn">
+            </div>
+        
+            <div class="inputForm">
+              <label for="inputAddress" class="form-label">Adress</label>
+              <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
+            </div>
+        
+            <div class="inputForm">
+              <label for="inputPostnr" class="form-label">Postnummer</label>
+              <input type="text" class="form-control" id="inputPostnr" placeholder="Postnummer">
+            </div>
+        
+            <div class="inputForm">
+              <label for="inputOrt" class="form-label">Ort</label>
+              <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
+            </div>
+        
+            <div class="inputForm">
+              <label for="inputTel" class="form-label">Telefon</label>
+              <input type="tel" class="form-control" id="inputTel" placeholder="Telefon">
+            </div>
+        
+            <div class="inputForm">
+              <label for="inputEpost" class="form-label mt-2">E-post</label>
+              <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
+            </div>
+            <div class="inputBtn">
+              <button type="submit" id="orderBtn" class="btn btn-primary inputBtn1">Skicka din order</button>
+            </div>
+          </form>
         </div>
+
+        <div id="errorMeddelande" class="error"></div>
       </div>
     </div>
     <div id="orderComp" class="text-center hide"></div>
   </section>
 
-  <footer>
+  <footer class="footermain">
     <div class="footer">
       <div class="footerLogga">
         <a><img src="LOGGA.jpg" alt="LOGGA" class="logga2"/></a>
