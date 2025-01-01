@@ -133,6 +133,7 @@ home.addEventListener("click", () => {
   kassaEl.classList.add("hide");
   orderComp.classList.add("hide");
   renderProducts();
+  renderCart();
 })
 
 kassaBtn.addEventListener("click", () => {
@@ -149,7 +150,6 @@ kassaBtn.addEventListener("click", () => {
     let totalSum = 0;
 
     if (cart.length === 0) {
-      const totalsumman = document.querySelector("#totalasumman") as HTMLDivElement;
       total.classList.add("hide");
       totalsumman.innerHTML = "";
       korg.innerHTML = `<p>Din varukorg är tom</p>`;
@@ -198,6 +198,7 @@ kassaBtn.addEventListener("click", () => {
   renderkassa();
 
 });
+
 skickaOrder?.addEventListener("submit", (e: Event) => {
   e.preventDefault();
 
@@ -381,7 +382,6 @@ const renderCart = () => {
           const updatedCart = cart.filter((item) => item.id !== Number(productId));
           updateCart(updatedCart);
           renderCart();
-          totalsumman.innerHTML = "";
           btnDisabled.classList.remove("disabled");
           btnDisabled.removeAttribute("disabled");
           btnDisabled.textContent = "Köp";
