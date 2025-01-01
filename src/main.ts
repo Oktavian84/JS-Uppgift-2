@@ -251,7 +251,6 @@ skickaOrder?.addEventListener("submit", (e: Event) => {
       })),
       order_total: totalSum,
     };
-    console.log(orderData);
 
     fetch("https://www.bortakvall.se/api/v2/users/69/orders", {
       method: "POST",
@@ -263,7 +262,6 @@ skickaOrder?.addEventListener("submit", (e: Event) => {
       .then((response) => response.json())
       .then((data) => {
         const orderNumber = data?.data?.id;
-        console.log(orderNumber);
         kassaEl.classList.add("hide");
         orderComp.classList.remove("hide");
         orderComp.innerHTML = `
