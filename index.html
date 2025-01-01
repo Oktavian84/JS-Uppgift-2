@@ -17,15 +17,16 @@
     <nav class="navbar bg-body-tertiary">
       <div class="container-fluid bg-black text-white">
         <a class="logga" href="#"><img src="LOGGA.jpg" alt="Logo" class="d-inline-block align-text-top loggabild"/></a>
-
-        <!--Knapp till kassa-->
-        <div class="d-inline-flex gap-1">
+        <div>
+          <button id="home" class="btn btn-primary homeBtn" type="button">Hem</button>
+        </div>
+        <div class="d-inline-flex">
           <button id="collapseBtn" class="btn btn-xl me-2" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">🧺</button>
-          <div id="counterItems"></div>
         </div>
       </div>
     </nav>
 
+    <div>
     <div class="d-flex justify-content-end z-3 position-absolute end-0">
       <div class="collapse" id="collapseExample">
         <div class="kundkorgDiv" id="kundkorg">
@@ -36,79 +37,84 @@
         </div>
       </div>
     </div>
+  </div>
   </header>
 
-  <section id="home">
-    <h1 class="hide">hem</h1>
-    <div class="container-fluid counter-container"></div>
-    <div class="container-fluid">
-      <div class="card-container">
-        <div id="cards" class="row my-2 align-items-center justify-content-center g-3"></div>
-      </div>
-    </div>
-    <div class="offcanvas offcanvas-start info" data-bs-scroll="true" tabindex="-1" id="offcanvasWithBothOptions">
-      <div class="offcanvas-header">
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-      </div>
-      <div class="offcanvas-body"></div>
-    </div>
-  </section>
-
-  <section id="kassa" class="kassaDiv">
-    <div class="kassa hide">
-      <h1  class="kassaTitel">Kassan</h1>
-      <div class="kassaDiv">
-        <div id="varukorgKassa"></div>
-        <div id="kassaTotal"></div>
-        <h3 class="konatktInfo">Kontaktuppgifter</h3>
-        <div>
-          <form id="skickaOrder" class="formular">  
-            <div class="inputForm">
-              <label for="inputFirstName" class="form-label">Förnamn</label>  
-              <input type="text" class="form-control" id="inputFirstName" placeholder="Förnamn">
-            </div>
-        
-            <div class="inputForm">
-              <label for="inputLastName" class="form-label">Efternamn</label>
-              <input type="text" class="form-control" id="inputLastName" placeholder="Efternamn">
-            </div>
-        
-            <div class="inputForm">
-              <label for="inputAddress" class="form-label">Adress</label>
-              <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
-            </div>
-        
-            <div class="inputForm">
-              <label for="inputPostnr" class="form-label">Postnummer</label>
-              <input type="text" class="form-control" id="inputPostnr" placeholder="Postnummer">
-            </div>
-        
-            <div class="inputForm">
-              <label for="inputOrt" class="form-label">Ort</label>
-              <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
-            </div>
-        
-            <div class="inputForm">
-              <label for="inputTel" class="form-label">Telefon</label>
-              <input type="tel" class="form-control" id="inputTel" placeholder="Telefon">
-            </div>
-        
-            <div class="inputForm">
-              <label for="inputEpost" class="form-label mt-2">E-post</label>
-              <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
-            </div>
-            <div class="inputBtn">
-              <button type="submit" id="orderBtn" class="btn btn-primary inputBtn1">Skicka din order</button>
-            </div>
-          </form>
+  <main>
+    <section id="home">
+      <h1 class="hide">hem</h1>
+      <div id="error-container" class="container-fluid error-container"></div>
+      <div class="container-fluid counter-container"></div>
+      <div class="container-fluid">
+        <div class="card-container">
+          <div id="cards" class="row my-2 align-items-center justify-content-center g-3"></div>
         </div>
-
-        <div id="errorMeddelande" class="error"></div>
       </div>
-    </div>
-    <div id="orderComp" class="text-center hide"></div>
-  </section>
+      <div class="offcanvas offcanvas-start info" data-bs-scroll="true" tabindex="-1" id="offcanvasWithBothOptions">
+        <div class="offcanvas-header">
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body"></div>
+      </div>
+    </section>
 
+    <section id="kassa" class="kassaDiv">
+      <div class="kassa hide">
+        <h1  class="kassaTitel">Kassan</h1>
+        <div class="kassaDiv">
+          <div id="varukorgKassa"></div>
+          <div id="kassaTotal"></div>
+          <h3 class="konatktInfo">Kontaktuppgifter</h3>
+          <div>
+            <form id="skickaOrder" class="formular">  
+              <div class="inputForm">
+                <label for="inputFirstName" class="form-label">Förnamn</label>  
+                <input type="text" class="form-control" id="inputFirstName" placeholder="Förnamn">
+              </div>
+          
+              <div class="inputForm">
+                <label for="inputLastName" class="form-label">Efternamn</label>
+                <input type="text" class="form-control" id="inputLastName" placeholder="Efternamn">
+              </div>
+          
+              <div class="inputForm">
+                <label for="inputAddress" class="form-label">Adress</label>
+                <input type="text" class="form-control" id="inputAddress" placeholder="Adress">
+              </div>
+          
+              <div class="inputForm">
+                <label for="inputPostnr" class="form-label">Postnummer</label>
+                <input type="text" class="form-control" id="inputPostnr" placeholder="Postnummer">
+              </div>
+          
+              <div class="inputForm">
+                <label for="inputOrt" class="form-label">Ort</label>
+                <input type="text" class="form-control" id="inputOrt" placeholder="Ort">
+              </div>
+          
+              <div class="inputForm">
+                <label for="inputTel" class="form-label">Telefon</label>
+                <input type="tel" class="form-control" id="inputTel" placeholder="Telefon">
+              </div>
+          
+              <div class="inputForm">
+                <label for="inputEpost" class="form-label mt-2">E-post</label>
+                <input type="email" class="form-control" id="inputEpost" placeholder="E-post">
+              </div>
+              <div class="inputBtn">
+                <button type="submit" id="orderBtn" class="btn btn-primary inputBtn1">Skicka din order</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="errorMeddelande" class="error"></div>
+        </div>
+      </div>
+      <div id="error-container2" class="container-fluid error-container"></div>
+      <div id="orderComp" class="text-center hide"></div>
+    </section>
+  </main>
+  
   <footer class="footermain">
     <div class="footer">
       <div class="footerLogga">

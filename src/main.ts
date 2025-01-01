@@ -3,7 +3,9 @@ import "./style.css";
 import { getProducts, getProductsId } from "./api.ts";
 import { Product, orderData } from "./products.type.ts";
 
+const home = document.querySelector("#home") as HTMLButtonElement;
 const itemCounter = document.querySelector(".counter-container") as HTMLDivElement;
+const errormsg = document.querySelector("#error-container") as HTMLDivElement;
 const cards = document.querySelector("#cards") as HTMLDivElement;
 const productsInfo = document.querySelector(".offcanvas-body") as HTMLDivElement;
 const skickaOrder = document.querySelector("#skickaOrder") as HTMLFormElement;
@@ -23,20 +25,17 @@ const btnkassa = document.querySelector("#orderBtn") as HTMLButtonElement;
 const collapseBtn = document.querySelector("#collapseBtn") as HTMLButtonElement;
 const collapseExample = document.querySelector("#collapseExample") as HTMLElement;
 const orderComp = document.querySelector("#orderComp") as HTMLDivElement;
+const errormsgOrder = document.querySelector("#error-container2") as HTMLDivElement;
 
 const renderProducts = async () => {
-  
   try {
-    
     const products: Product[] = await getProducts();
     const cart: Product[] = getCart();
-    console.log(cart);
 
    products.map((product) => {
      const candyInCart = cart.find((candy) => candy.id === product.id);
       if (product.stock_quantity === candyInCart?.quantity) {
         product.stock_status = "outofstock";
-        console.log("product found", product)
         return product;
       }
     });
@@ -51,10 +50,12 @@ const renderProducts = async () => {
       .map((product) => {
         const outOfStock = product.stock_status === "outofstock";
         const btnClass = outOfStock
-          ? "btn btn-danger btn-lg buy-btn disabled"
-          : "btn btn-danger btn-lg buy-btn";
+        ? "btn btn-danger btn-lg buy-btn disabled"
+        : "btn btn-danger btn-lg buy-btn";
 
-        const btnText = outOfStock ? "Slut" : "Köp";
+        const btnText = outOfStock 
+        ? "Slut" 
+        : "Köp";
 
         const stockStatus = outOfStock 
         ? `<span class="displayOutofStock">${product.stock_status}</span>` 
@@ -81,13 +82,18 @@ const renderProducts = async () => {
     const infoButtons = document.querySelectorAll(".info-btn");
     infoButtons.forEach((button) => {
       button.addEventListener("click", async (e) => {
-        const productId = Number(
-          (e.target as HTMLButtonElement).getAttribute("data-id-info")
-        );
+        const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id-info"));
         const products: Product = await getProductsId(productId);
+        
         const outOfStock = products.stock_status === "outofstock";
-        const stockQuantity = outOfStock ? "" : products.stock_quantity;
-        const stockStatus = outOfStock ? "outofstock" : products.stock_status;
+        const stockQuantity = outOfStock 
+        ? "" 
+        : products.stock_quantity;
+        
+        const stockStatus = outOfStock 
+        ? "outofstock" 
+        : products.stock_status;
+
         productsInfo.innerHTML = "";
         productsInfo.innerHTML = `
           <div class="canvas">
@@ -109,18 +115,24 @@ const renderProducts = async () => {
     const buyButtons = document.querySelectorAll(".buy-btn");
     buyButtons.forEach((button) => {
       button.addEventListener("click", (e) => {
-        const productId = Number(
-          (e.target as HTMLButtonElement).getAttribute("data-id")
-        );
+        const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id"));
         addToCart(Number(productId));
       });
     });
   } catch (error) {
-    console.error("Fel vid hämtning av produkter:", error);
+    errormsg.innerHTML = `<h1 class= "orderTitel2">Fel vid hämtning av produkter, ${error}</h1>`;
   }
 };
 
 renderProducts();
+
+home.addEventListener("click", () => {
+  itemCounter.classList.remove("hide");
+  cards.classList.remove("hide");
+  kundkorgEl.classList.remove("hide");
+  kassaEl.classList.add("hide");
+  orderComp.classList.add("hide");
+})
 
 kassaBtn.addEventListener("click", () => {
   kundkorgEl.classList.add("hide");
@@ -139,7 +151,7 @@ kassaBtn.addEventListener("click", () => {
       const totalsumman = document.querySelector("#totalasumman") as HTMLDivElement;
       total.classList.add("hide");
       totalsumman.innerHTML = "";
-      korg.innerHTML = `<p>Din varukorg är tom.</p>`;
+      korg.innerHTML = `<p>Din varukorg är tom</p>`;
       btnkassa.disabled = true;
     }
 
@@ -169,16 +181,11 @@ kassaBtn.addEventListener("click", () => {
     if (korg) {
       korg.addEventListener("click", (e) => {
         if ((e.target as HTMLButtonElement).classList.contains("delete-btn")) {
-          const productId = Number(
-            (e.target as HTMLButtonElement).getAttribute("data-id")
-          );
+          const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id"));
 
           if (productId) {
             const cart: Product[] = getCart();
-            const updatedCart = cart.filter(
-              (item) => item.id !== Number(productId)
-            );
-
+            const updatedCart = cart.filter((item) => item.id !== Number(productId));
             updateCart(updatedCart);
             renderkassa();
           }
@@ -222,11 +229,7 @@ kassaBtn.addEventListener("click", () => {
       felMsg.push("Fyll i din email");
     }
     if (felMsg.length > 0) {
-      errorMeddelandeEl!.innerHTML =
-        '<div class="error">' + felMsg
-          .map((msg) => `<p>${msg}</=>`)
-          .join("") +
-        "</div>";
+      errorMeddelandeEl!.innerHTML = '<div class="error">' + felMsg.map((msg) => `<p>${msg}</=>`).join("") + "</div>";
     } else {
       const cart: Product[] = getCart();
       const totalSum = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -259,16 +262,17 @@ kassaBtn.addEventListener("click", () => {
           kassaEl.classList.add("hide");
           orderComp.classList.remove("hide");
           orderComp.innerHTML = `
-            <h1 class="display-5 m-3" style="color: white;">🍬🍫🍭 Order mottagen! Tack för din beställning. 🍬🍫🍭</h1>
-            <p class="lead col-lg-9 mx-auto" style="color: white;">Vi packar din beställning så fort som möjligt! Inom kort får du ett bekräftelse mejl på din order. Du får även ett mejl så fort vi skickat din order, då kan du snart njuta av ditt godis!</p>
-            <h1 class="display-6" style="color: white;">Ditt ordernummer är: ${orderNumber}! </h1>
-            `;
+          <div class="orderDiv">
+            <h1 class="orderTitel">🍫🍭 Order mottagen! Tack för din beställning. 🍬🍫</h1>
+            <p class="orderInfo">Vi packar din beställning så fort som möjligt! Inom kort får du ett bekräftelse mejl på din order. Du får även ett mejl så fort vi skickat din order, då kan du snart njuta av ditt godis!</p>
+            <h1 class="orderNumer">Ditt ordernummer är: ${orderNumber}! </h1>
+          </div>
+          `;
           localStorage.removeItem("cart");
           renderCart();
         })
         .catch((error) => {
-          console.error("Fel vid beställning:", error);
-          alert("Det uppstod ett fel vid beställningen. Försök igen.");
+          errormsgOrder.innerHTML = `<h1 class= "orderTitel2">Fel vid hämtning av produkter, ${error}</h1>`;
         });
       }
   });
@@ -306,6 +310,7 @@ const addToCart = (productId: number) => {
       } else {
         cart.push({ ...product, quantity: 1 });
         const existingCandy = cart.find((item) => item.id === product.id);
+        
         if (existingCandy!.quantity === product.stock_quantity) {
           btnDisabled.disabled = true;
           btnDisabled.classList.add("disabled");
@@ -315,11 +320,11 @@ const addToCart = (productId: number) => {
       updateCart(cart);
       renderCart();
 
-      // if (collapseBtn && collapseExample) {
-      //   collapseExample.classList.add("show");
-      //   collapseBtn.setAttribute("aria-expanded", "true");
-      //   collapseBtn.classList.remove("collapsed");
-      // }
+      if (collapseBtn && collapseExample) {
+        collapseExample.classList.add("show");
+        collapseBtn.setAttribute("aria-expanded", "true");
+        collapseBtn.classList.remove("collapsed");
+      }
     }
   });
 };
@@ -336,7 +341,7 @@ const renderCart = () => {
     const total = document.querySelector("#total") as HTMLDivElement;
     total.classList.add("hide");
     totalsumman.innerHTML = "";
-    korg.innerHTML = `<p class="varukorgmeddelande">Din varukorg är tom.</p>`;
+    korg.innerHTML = `<p class="varukorgmeddelande">Din varukorg är tom</p>`;
     return;
   }
   cart.forEach((item) => {
@@ -365,26 +370,18 @@ const renderCart = () => {
   if (korg) {
     korg.addEventListener("click", (e) => {
       if ((e.target as HTMLButtonElement).classList.contains("delete-btn")) {
-        const productId = Number(
-          (e.target as HTMLButtonElement).getAttribute("data-id-delete")
-        );
-        const btnDisabled = document.querySelector(
-          `[data-id="${productId}"]`
-        ) as HTMLButtonElement;
+        const productId = Number((e.target as HTMLButtonElement).getAttribute("data-id-delete"));
+        const btnDisabled = document.querySelector(`[data-id="${productId}"]`) as HTMLButtonElement;
 
         if (productId) {
-          console.log(btnDisabled);
           const cart: Product[] = getCart();
-          const updatedCart = cart.filter(
-            (item) => item.id !== Number(productId)
-          );
+          const updatedCart = cart.filter((item) => item.id !== Number(productId));
           updateCart(updatedCart);
           renderCart();
           totalsumman.innerHTML = "";
           btnDisabled.classList.remove("disabled");
           btnDisabled.removeAttribute("disabled");
           btnDisabled.textContent = "Köp";
-          console.log(btnDisabled);
         }
       }
     });
