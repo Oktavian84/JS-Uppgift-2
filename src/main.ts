@@ -132,6 +132,7 @@ home.addEventListener("click", () => {
   kundkorgEl.classList.remove("hide");
   kassaEl.classList.add("hide");
   orderComp.classList.add("hide");
+  renderProducts();
 })
 
 kassaBtn.addEventListener("click", () => {
@@ -196,86 +197,88 @@ kassaBtn.addEventListener("click", () => {
 
   renderkassa();
 
-  skickaOrder?.addEventListener("submit", (e: Event) => {
-    e.preventDefault();
+});
+skickaOrder?.addEventListener("submit", (e: Event) => {
+  e.preventDefault();
 
-    const firstName = inputFirstNameEl?.value.trim();
-    const lastName = inputLastNameEl?.value.trim();
-    const adress = inputAdressEl?.value.trim();
-    const postnr = inputPostnrEl?.value.trim();
-    const ort = inputOrtEl?.value.trim();
-    const epost = inputEpostEl?.value.trim();
+  const firstName = inputFirstNameEl?.value.trim();
+  const lastName = inputLastNameEl?.value.trim();
+  const adress = inputAdressEl?.value.trim();
+  const postnr = inputPostnrEl?.value.trim();
+  const ort = inputOrtEl?.value.trim();
+  const epost = inputEpostEl?.value.trim();
 
-    let felMsg: string[] = [];
+  let felMsg: string[] = [];
 
-    if (!firstName) {
-      felMsg.push("Fyll i ditt Förnamn");
-      return;
-    }
-    if (!lastName) {
-      felMsg.push("Fyll i ditt Efternamn");
-      return;
-    }
-    if (!adress) {
-      felMsg.push("Fyll i din adress");
-    }
-    if (!postnr || postnr.length !== 5) {
-      felMsg.push("Fyll i ditt postnummer (5 siffror behövs)");
-    }
-    if (!ort) {
-      felMsg.push("Fyll i din ort");
-    }
-    if (!epost) {
-      felMsg.push("Fyll i din email");
-    }
-    if (felMsg.length > 0) {
-      errorMeddelandeEl!.innerHTML = '<div class="error">' + felMsg.map((msg) => `<p>${msg}</=>`).join("") + "</div>";
-    } else {
-      const cart: Product[] = getCart();
-      const totalSum = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-      const orderData: orderData = {
-        customer_first_name: firstName,
-        customer_last_name: lastName,
-        customer_address: adress,
-        customer_city: ort,
-        customer_postcode: postnr,
-        customer_email: epost,
-        order_items: cart.map((item) => ({
-          product_id: item.id!,
-          qty: item.quantity,
-          item_price: item.price,
-          item_total: item.price * item.quantity,
-        })),
-        order_total: totalSum,
-      };
+  if (!firstName) {
+    felMsg.push("Fyll i ditt Förnamn");
+    return;
+  }
+  if (!lastName) {
+    felMsg.push("Fyll i ditt Efternamn");
+    return;
+  }
+  if (!adress) {
+    felMsg.push("Fyll i din adress");
+  }
+  if (!postnr || postnr.length !== 5) {
+    felMsg.push("Fyll i ditt postnummer (5 siffror behövs)");
+  }
+  if (!ort) {
+    felMsg.push("Fyll i din ort");
+  }
+  if (!epost) {
+    felMsg.push("Fyll i din email");
+  }
+  if (felMsg.length > 0) {
+    errorMeddelandeEl!.innerHTML = '<div class="error">' + felMsg.map((msg) => `<p>${msg}</=>`).join("") + "</div>";
+  } else {
+    const cart: Product[] = getCart();
+    const totalSum = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const orderData: orderData = {
+      customer_first_name: firstName,
+      customer_last_name: lastName,
+      customer_address: adress,
+      customer_city: ort,
+      customer_postcode: postnr,
+      customer_email: epost,
+      order_items: cart.map((item) => ({
+        product_id: item.id!,
+        qty: item.quantity,
+        item_price: item.price,
+        item_total: item.price * item.quantity,
+      })),
+      order_total: totalSum,
+    };
+    console.log(orderData);
 
-      fetch("https://www.bortakvall.se/api/v2/users/69/orders", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(orderData),
+    fetch("https://www.bortakvall.se/api/v2/users/69/orders", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(orderData),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        const orderNumber = data?.data?.id;
+        console.log(orderNumber);
+        kassaEl.classList.add("hide");
+        orderComp.classList.remove("hide");
+        orderComp.innerHTML = `
+        <div class="orderDiv">
+          <h1 class="orderTitel">🍫🍭 Order mottagen! Tack för din beställning. 🍬🍫</h1>
+          <p class="orderInfo">Vi packar din beställning så fort som möjligt! Inom kort får du ett bekräftelse mejl på din order. Du får även ett mejl så fort vi skickat din order, då kan du snart njuta av ditt godis!</p>
+          <h1 class="orderNumer">Ditt ordernummer är: ${orderNumber}! </h1>
+        </div>
+        `;
+        localStorage.removeItem("cart");
+        renderCart();
       })
-        .then((response) => response.json())
-        .then((data) => {
-          const orderNumber = data?.data?.id;
-          kassaEl.classList.add("hide");
-          orderComp.classList.remove("hide");
-          orderComp.innerHTML = `
-          <div class="orderDiv">
-            <h1 class="orderTitel">🍫🍭 Order mottagen! Tack för din beställning. 🍬🍫</h1>
-            <p class="orderInfo">Vi packar din beställning så fort som möjligt! Inom kort får du ett bekräftelse mejl på din order. Du får även ett mejl så fort vi skickat din order, då kan du snart njuta av ditt godis!</p>
-            <h1 class="orderNumer">Ditt ordernummer är: ${orderNumber}! </h1>
-          </div>
-          `;
-          localStorage.removeItem("cart");
-          renderCart();
-        })
-        .catch((error) => {
-          errormsgOrder.innerHTML = `<h1 class= "orderTitel2">Fel vid hämtning av produkter, ${error}</h1>`;
-        });
-      }
-  });
+      .catch((error) => {
+        errormsgOrder.innerHTML = `<h1 class= "orderTitel2">Fel vid hämtning av produkter, ${error}</h1>`;
+      });
+    }
 });
 
 const getCart = (): Product[] => {
