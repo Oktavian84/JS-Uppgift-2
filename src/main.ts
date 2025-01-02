@@ -202,11 +202,9 @@ skickaOrder?.addEventListener("submit", (e: Event) => {
 
   if (!firstName) {
     felMsg.push("Fyll i ditt Förnamn");
-    return;
   }
   if (!lastName) {
     felMsg.push("Fyll i ditt Efternamn");
-    return;
   }
   if (!adress) {
     felMsg.push("Fyll i din adress");
