@@ -3,7 +3,6 @@ import "./style.css";
 import { getProducts, getProductsId } from "./api.ts";
 import { Product, orderData } from "./products.type.ts";
 
-const home = document.querySelector("#home") as HTMLButtonElement;
 const itemCounter = document.querySelector(".counter-container") as HTMLDivElement;
 const errormsg = document.querySelector("#error-container") as HTMLDivElement;
 const cards = document.querySelector("#cards") as HTMLDivElement;
@@ -125,16 +124,6 @@ const renderProducts = async () => {
 };
 
 renderProducts();
-
-home.addEventListener("click", () => {
-  itemCounter.classList.remove("hide");
-  cards.classList.remove("hide");
-  kundkorgEl.classList.remove("hide");
-  kassaEl.classList.add("hide");
-  orderComp.classList.add("hide");
-  renderProducts();
-  renderCart();
-})
 
 kassaBtn.addEventListener("click", () => {
   kundkorgEl.classList.add("hide");
