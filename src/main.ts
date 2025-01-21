@@ -189,7 +189,7 @@ kassaBtn.addEventListener("click", () => {
 
 });
 
-skickaOrder?.addEventListener("submit", (e: Event) => {
+skickaOrder?.addEventListener("submit", async (e: Event) => {
   e.preventDefault();
 
   const firstName = inputFirstNameEl?.value.trim();
@@ -219,8 +219,9 @@ skickaOrder?.addEventListener("submit", (e: Event) => {
   if (!epost) {
     felMsg.push("Fyll i din email");
   }
+
   if (felMsg.length > 0) {
-    errorMeddelandeEl!.innerHTML = '<div class="error">' + felMsg.map((msg) => `<p>${msg}</=>`).join("") + "</div>";
+    errorMeddelandeEl!.innerHTML = '<div class="error">' + felMsg.map((msg) => `<p>${msg}</p>`).join("") + "</div>";
   } else {
     const cart: Product[] = getCart();
     const totalSum = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -240,33 +241,37 @@ skickaOrder?.addEventListener("submit", (e: Event) => {
       order_total: totalSum,
     };
 
-    fetch("https://www.bortakvall.se/api/v2/users/69/orders", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(orderData),
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        const orderNumber = data?.data?.id;
-        kassaEl.classList.add("hide");
-        orderComp.classList.remove("hide");
-        orderComp.innerHTML = `
+    try {
+      const response = await fetch("https://www.bortakvall.se/api/v2/users/69/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(orderData),
+      });
+
+      const data = await response.json();
+      const orderNumber = data?.data?.id;
+      
+      kassaEl.classList.add("hide");
+      orderComp.classList.remove("hide");
+      orderComp.innerHTML = `
         <div class="orderDiv">
           <h2 class="orderTitel">🍫🍭 Order mottagen! Tack för din beställning. 🍬🍫</h2>
           <p class="orderInfo">Vi packar din beställning så fort som möjligt! Inom kort får du ett bekräftelse mejl på din order. Du får även ett mejl så fort vi skickat din order, då kan du snart njuta av ditt godis!</p>
           <h2 class="orderNumer">Ditt ordernummer är: ${orderNumber}! </h2>
         </div>
-        `;
-        localStorage.removeItem("cart");
-        renderCart();
-      })
-      .catch((error) => {
-        errormsgOrder.innerHTML = `<h2 class= "orderTitel2">Fel vid hämtning av produkter, ${error}</h2>`;
-      });
+      `;
+      
+      localStorage.removeItem("cart");
+      renderCart();
+
+    } catch (error) {
+      errormsgOrder.innerHTML = `<h2 class="orderTitel2">Fel vid hämtning av produkter, ${error}</h2>`;
     }
+  }
 });
+
 
 const getCart = (): Product[] => {
   const cart = localStorage.getItem("cart");
