@@ -42,7 +42,7 @@ const renderProducts = async () => {
     const inStockCount = products.filter((product) => product.stock_status !== "outofstock").length;
     products.sort((a, b) => a.name.localeCompare(b.name));
     itemCounter.innerHTML = `
-    <h1 class="candycounter text-center p-1 m-4 text-opacity-50">Det finns ${inStockCount} av ${products.length} godis sorter i lager!! Tänk på din vikt!!</h1>
+    <h2 class="candycounter text-center p-1 m-4 text-opacity-50">Det finns ${inStockCount} av ${products.length} godis sorter i lager!! Tänk på din vikt!!</h2>
     `;
 
     cards.innerHTML = products
@@ -96,7 +96,7 @@ const renderProducts = async () => {
         productsInfo.innerHTML = "";
         productsInfo.innerHTML = `
           <div class="canvas">
-            <h1 class="candyTitle text-center">${products.name}</h1>
+            <h2 class="candyTitle text-center">${products.name}</h2>
             <div class="largeImgDiv">
               <img src="https://www.bortakvall.se/${products.images.thumbnail}" class="productLargeImg" alt="Bild på ${products.name}">
             </div>
@@ -119,7 +119,7 @@ const renderProducts = async () => {
       });
     });
   } catch (error) {
-    errormsg.innerHTML = `<h1 class= "orderTitel2">Fel vid hämtning av produkter, ${error}</h1>`;
+    errormsg.innerHTML = `<h2 class= "orderTitel2">Fel vid hämtning av produkter, ${error}</h2>`;
   }
 };
 
@@ -156,7 +156,8 @@ kassaBtn.addEventListener("click", () => {
             <p class="produktKassaNamn">${item.name}</p>
           <div class="produktKassa">
             <p class="produktKassaAntal">${item.quantity}</p>
-            <p class="produktKassaSumma">Pris: ${item.price * item.quantity} kr</p>
+            <p class="produktKassaSummaSt">Pris: ${item.price} kr</p>
+            <p class="produktKassaSumma">Total Pris: ${item.price * item.quantity} kr</p>
           </div>
           </div>
           <div class="d-flex flex-column justify-content-between">
@@ -253,16 +254,16 @@ skickaOrder?.addEventListener("submit", (e: Event) => {
         orderComp.classList.remove("hide");
         orderComp.innerHTML = `
         <div class="orderDiv">
-          <h1 class="orderTitel">🍫🍭 Order mottagen! Tack för din beställning. 🍬🍫</h1>
+          <h2 class="orderTitel">🍫🍭 Order mottagen! Tack för din beställning. 🍬🍫</h2>
           <p class="orderInfo">Vi packar din beställning så fort som möjligt! Inom kort får du ett bekräftelse mejl på din order. Du får även ett mejl så fort vi skickat din order, då kan du snart njuta av ditt godis!</p>
-          <h1 class="orderNumer">Ditt ordernummer är: ${orderNumber}! </h1>
+          <h2 class="orderNumer">Ditt ordernummer är: ${orderNumber}! </h2>
         </div>
         `;
         localStorage.removeItem("cart");
         renderCart();
       })
       .catch((error) => {
-        errormsgOrder.innerHTML = `<h1 class= "orderTitel2">Fel vid hämtning av produkter, ${error}</h1>`;
+        errormsgOrder.innerHTML = `<h2 class= "orderTitel2">Fel vid hämtning av produkter, ${error}</h2>`;
       });
     }
 });
@@ -344,7 +345,8 @@ const renderCart = () => {
           <p class="produktKassaNamn">${item.name}</p>
           <div class="produktKassa">
             <p class="produktKassaAntal">${item.quantity}</p>
-            <p class="produktKassaSumma">Pris: ${item.price * item.quantity} kr</p>
+            <p class="produktKassaSummaSt">Pris: ${item.price} kr</p>
+            <p class="produktKassaSumma">Total Pris: ${item.price * item.quantity} kr</p>
           </div>
         </div>
         <div class="produktKassaDelete">
