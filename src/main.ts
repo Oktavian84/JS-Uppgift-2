@@ -199,7 +199,7 @@ skickaOrder?.addEventListener("submit", async (e: Event) => {
   const ort = inputOrtEl?.value.trim();
   const epost = inputEpostEl?.value.trim();
 
-  let felMsg: string[] = [];
+  const felMsg: string[] = [];
 
   if (!firstName) {
     felMsg.push("Fyll i ditt Förnamn");
