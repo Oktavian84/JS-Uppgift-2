@@ -1,7 +1,7 @@
 import "bootstrap/dist/css/bootstrap.css";
 import "./style.css";
-import { getProducts, getProductsId } from "./api.ts";
-import { Product, orderData } from "./products.type.ts";
+import { getProducts, getProductsId, sendOrder } from "./api.ts";
+import { ApiDataOrderRespons, Product, orderData } from "./products.type.ts";
 
 const itemCounter = document.querySelector(".counter-container") as HTMLDivElement;
 const errormsg = document.querySelector("#error-container") as HTMLDivElement;
@@ -242,16 +242,10 @@ skickaOrder?.addEventListener("submit", async (e: Event) => {
     };
 
     try {
-      const response = await fetch("https://www.bortakvall.se/api/v2/users/69/orders", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(orderData),
-      });
+      const response: ApiDataOrderRespons = await sendOrder(orderData)
 
-      const data = await response.json();
-      const orderNumber = data?.data?.id;
+      const data = response.data;
+      const orderNumber = data.id;
       
       kassaEl.classList.add("hide");
       orderComp.classList.remove("hide");

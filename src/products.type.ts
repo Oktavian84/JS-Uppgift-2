@@ -8,6 +8,11 @@ export interface ApiDataProduct {
   data: Product;
 }
 
+export interface ApiDataOrderRespons {
+  status: string;
+  data: responsOrder;
+}
+
 export interface Product {
   id?: number;
   description?: string;
@@ -38,4 +43,10 @@ export interface orderData {
   customer_email: string;
   order_items: Items[];
   order_total: number;
+}
+
+export interface responsOrder extends orderData {
+ id: number;
+ user_id: number;
+ order_date: string;
 }
