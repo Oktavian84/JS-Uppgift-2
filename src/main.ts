@@ -242,7 +242,7 @@ skickaOrder?.addEventListener("submit", async (e: Event) => {
     };
 
     try {
-      const response: ApiDataOrderRespons = await sendOrder(orderData)
+      const response: ApiDataOrderRespons = await sendOrder(orderData);
 
       const data = response.data;
       const orderNumber = data.id;
