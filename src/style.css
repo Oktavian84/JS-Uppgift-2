@@ -56,8 +56,8 @@ body {
 }
 
 .price {
-    margin: 0px;
-    padding: 0px;
+    margin: 0;
+    padding: 0;
     color: orange;
     font-family: 'Spicy Rice', sans-serif;
     font-size: 1em;
@@ -163,7 +163,6 @@ body {
 
 .kundkorgDiv {
     background-color: black;
-    padding: 0.1em;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -171,7 +170,6 @@ body {
     border: 0.5px solid orange;
     border-radius: 5px;
     box-shadow: 0 0 10px orangered, 0 0 20px orangered;
-    padding-top: 0.5em;
     padding: 0.1em;
 }
 
@@ -271,17 +269,9 @@ body {
 .varukorgKnapp {
     border: 2px solid red;
     box-shadow: 0 0 8px red, 0 0 16px red;
-    width: 80px;
     font-family: 'Mystery Quest', sans-serif;
     margin-bottom: 0.8em;
     width: 200px;
-}
-
-.kassaDiv {
-    background-color: black;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
 }
 
 .varukorgmeddelande {
@@ -296,6 +286,10 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    background-color: black;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 .kassa {
